@@ -1,4 +1,4 @@
-import { CSS } from '@stitches/react';
+import { CSS } from '@sparrowengg/twigs-stitches';
 import { prefixClassName } from '@src/utils';
 import { ButtonBaseProps, ButtonProps } from './button';
 import { CircleLoaderProps, LineLoaderProps } from '../loader';

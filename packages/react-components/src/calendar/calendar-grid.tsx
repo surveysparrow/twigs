@@ -4,7 +4,7 @@ import {
   endOfMonth,
   getWeeksInMonth
 } from '@internationalized/date';
-import { CSS } from '@stitches/react';
+import { CSS } from '@sparrowengg/twigs-stitches';
 import { useId } from 'react';
 import { useCalendarGrid, useLocale } from 'react-aria';
 import { CalendarState, RangeCalendarState } from 'react-stately';

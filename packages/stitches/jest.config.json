@@ -1,0 +1,9 @@
+{
+  "testEnvironment": "node",
+  "testMatch": ["<rootDir>/tests/**/*.js"],
+  "testPathIgnorePatterns": ["<rootDir>/tests/setup.js"],
+  "transform": {
+    "^.+\\.jsx?$": ["@swc/jest"]
+  },
+  "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"]
+}

@@ -1,4 +1,4 @@
-import { CSS } from '@stitches/react';
+import { CSS } from '@sparrowengg/twigs-stitches';
 import clsx from 'clsx';
 import React, {
   ReactElement,

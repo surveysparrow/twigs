@@ -1,5 +1,5 @@
 import React, { FunctionComponent } from 'react';
-import { CSS, VariantProps } from '@stitches/react';
+import { CSS, VariantProps } from '@sparrowengg/twigs-stitches';
 import { styled, keyframes, config } from '../stitches.config';
 import { Box } from '../box';
 import { prefixClassName } from '../utils';

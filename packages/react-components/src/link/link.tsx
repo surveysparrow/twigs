@@ -1,5 +1,5 @@
 import { Slot } from '@radix-ui/react-slot';
-import { CSS } from '@stitches/react';
+import { CSS } from '@sparrowengg/twigs-stitches';
 import React, {
   ComponentProps, ForwardedRef, ReactNode, Ref
 } from 'react';
