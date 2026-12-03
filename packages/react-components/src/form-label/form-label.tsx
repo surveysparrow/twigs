@@ -1,6 +1,6 @@
 import * as LabelPrimitive from '@radix-ui/react-label';
 import { InfoIcon } from '@sparrowengg/twigs-react-icons';
-import { ComponentProps } from '@stitches/react';
+import { ComponentProps } from '@sparrowengg/twigs-stitches';
 import React, {
   FunctionComponent,
   ReactElement,

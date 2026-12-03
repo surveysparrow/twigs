@@ -7,7 +7,7 @@ import {
 import {
   Box, Button, config, styled
 } from '@sparrowengg/twigs-react';
-import { CSS } from '@stitches/react';
+import { CSS } from '@sparrowengg/twigs-stitches';
 import { LexicalEditor, TextNode } from 'lexical';
 import React, {
   ReactNode,

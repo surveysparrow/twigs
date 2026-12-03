@@ -1,0 +1,46 @@
+{
+  "name": "@sparrowengg/twigs-stitches",
+  "version": "0.1.0",
+  "description": "Styling engine for Twigs. Fork of @stitches/react 1.2.8",
+  "module": "dist/es/index.js",
+  "main": "dist/cjs/index.js",
+  "types": "types/index.d.ts",
+  "files": [
+    "/dist",
+    "/types"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "jest",
+    "test:types": "tsc -p tsconfig.json",
+    "build": "rimraf dist && rollup -c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:surveysparrow/twigs.git"
+  },
+  "keywords": [
+    "css-in-js",
+    "stitches",
+    "twigs"
+  ],
+  "license": "MIT",
+  "homepage": "https://twigs.surveysparrow.com",
+  "peerDependencies": {
+    "react": ">= 16.3.0"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.3.93",
+    "@swc/jest": "^0.2.29",
+    "@types/react": "^18.0.17",
+    "esbuild": "^0.19.4",
+    "jest": "^28.1.3",
+    "react": "18.2.0",
+    "react-test-renderer": "18.2.0",
+    "rimraf": "^3.0.2",
+    "rollup": "^3.29.2",
+    "rollup-plugin-esbuild": "^6.0.2",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "typescript": "5.3.3"
+  }
+}

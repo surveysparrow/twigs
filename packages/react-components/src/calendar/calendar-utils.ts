@@ -1,4 +1,4 @@
-import { CSS } from '@stitches/react';
+import { CSS } from '@sparrowengg/twigs-stitches';
 import { ReactNode, createContext, useContext } from 'react';
 import { DateValue } from 'react-aria';
 import { CalendarState } from 'react-stately';

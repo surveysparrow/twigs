@@ -1,4 +1,6 @@
-import { createStitches } from '@stitches/react';
+import { createStitches } from '@sparrowengg/twigs-stitches';
+import { alphaColors, semanticColors } from './tokens';
+import { darkThemeClass } from './theme-provider/dark-class';
 
 export const resetStyles = {
   [`html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p,
@@ -143,7 +145,33 @@ export const defaultTheme = {
     white600: '#FFFFFF80',
     white700: '#FFFFFFB2',
     white800: '#FFFFFFCC',
-    white900: '#FFFFFF'
+    white900: '#FFFFFF',
+    charcoal50: '#525A66',
+    charcoal100: '#49505C',
+    charcoal200: '#404751',
+    charcoal300: '#383E46',
+    charcoal400: '#30353C',
+    charcoal500: '#272C32',
+    charcoal600: '#202328',
+    charcoal700: '#181B1F',
+    charcoal800: '#111317',
+    charcoal900: '#0C0E11',
+    aqua50: '#F2F5F8',
+    aqua100: '#EAEFF4',
+    indigo400: '#397AF5',
+    indigo500: '#0F5AE6',
+    mint400: '#3BA377',
+    mint500: '#028850',
+    orange300: '#F19527',
+    orange400: '#E57124',
+    rose400: '#DC6178',
+    rose500: '#C03950',
+    purple400: '#836EED',
+    purple500: '#6844E9',
+    blue300: '#66B2EC',
+    blue400: '#3399E6',
+    ...alphaColors,
+    ...semanticColors
   },
   space: {
     1: '0.125rem',
@@ -306,6 +334,17 @@ export const defaultTheme = {
 
 type ThemeColors = `$${keyof typeof defaultTheme.colors}` | (string & {});
 
+const alphaHex = (opacity: number) => Math.round(Number(opacity) * 255).toString(16).padStart(2, '0');
+
+// Mixed in the browser, so the result follows theme overrides and works with semantic tokens.
+const withOpacity = (value: ThemeColors, opacity: number) => {
+  const color: string | undefined = (defaultTheme.colors as Record<string, string>)[value.replace('$', '')];
+  // a colour that is already transparent, such as $black500, gets the given opacity in place of its own;
+  // mixing would multiply the two
+  if (color && /^#[0-9a-f]{8}$/i.test(color)) return `${color.slice(0, 7).toLowerCase()}${alphaHex(opacity)}`;
+  return `color-mix(in srgb, ${value} ${+(Number(opacity) * 100).toFixed(2)}%, transparent)`;
+};
+
 export const {
   styled,
   theme,
@@ -321,13 +360,13 @@ export const {
   theme: defaultTheme,
   utils: {
     backgroundColorOpacity: ([value, opacity]: [ThemeColors, number]) => ({
-      backgroundColor: hexToRgba(value, opacity)
+      backgroundColor: withOpacity(value, opacity)
     }),
     colorOpacity: ([value, opacity]: [ThemeColors, number]) => ({
-      color: hexToRgba(value, opacity)
+      color: withOpacity(value, opacity)
     }),
     borderColorOpacity: ([value, opacity]: [ThemeColors, number]) => ({
-      borderColor: hexToRgba(value, opacity)
+      borderColor: withOpacity(value, opacity)
     })
   },
   media: {
@@ -351,12 +390,20 @@ export const globalStyles = globalCss({
   'html, body, textarea, input, button, select, p, a': {
     fontFamily: '$body'
   },
-  '*, :before, :after': { boxSizing: 'border-box' }
+  '*, :before, :after': { boxSizing: 'border-box' },
+  // makes scrollbars and native form controls dark as well
+  [`.${darkThemeClass}`]: { colorScheme: 'dark' },
+  // a dark page gets a dark background and light text; a light page is left as the app has it
+  [`html.${darkThemeClass}`]: {
+    backgroundColor: '$canvas.default',
+    color: '$text.default'
+  }
 });
 
 export function hexToRgba(hex: string, opacity: number) {
   const color = theme.colors[hex.replace('$', '')];
-  if (!color) return hex;
+  // only plain hex colours can be converted here; semantic and alpha tokens hold references
+  if (!color || !color.value.startsWith('#')) return hex;
   const r = parseInt(color.value.substring(1, 3), 16);
   const g = parseInt(color.value.substring(3, 5), 16);
   const b = parseInt(color.value.substring(5, 7), 16);
@@ -368,4 +415,19 @@ export function hexToRgba(hex: string, opacity: number) {
     .slice(1)}${Math.round(opacity * 255)
     .toString(16)
     .padStart(2, '0')}`;
+}
+
+type Theme = typeof defaultTheme;
+type TokenName<Scale extends keyof Theme> = Extract<keyof Theme[Scale], string | number> | (string & {});
+
+/**
+ * Returns a reference to a theme token, for places outside css and styled such as an icon's color prop.
+ * Unlike a value read from config.theme, the reference follows the brand and the colour mode.
+ *
+ * tokenVar('icon.brand.default') // 'var(--twigs-colors-icon-brand-default)'
+ * tokenVar(8, 'space')           // 'var(--twigs-space-8)'
+ */
+export function tokenVar<Scale extends keyof Theme = 'colors'>(name: TokenName<Scale>, scale?: Scale) {
+  const tokenName = String(name).replace(/^\$/, '').replace(/\./g, '-');
+  return `var(--${config.prefix}-${scale ?? 'colors'}-${tokenName})`;
 }

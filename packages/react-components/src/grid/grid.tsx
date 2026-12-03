@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import type * as Stitches from '@stitches/react';
+import type * as Stitches from '@sparrowengg/twigs-stitches';
 import { config, styled } from '../stitches.config';
 import { Box, BoxProps } from '../box';
 

@@ -1,6 +1,6 @@
 import { CalendarIcon } from '@sparrowengg/twigs-react-icons';
 import { prefixClassName } from '@src/utils';
-import { CSS } from '@stitches/react';
+import { CSS } from '@sparrowengg/twigs-stitches';
 import {
   ComponentProps, ReactNode, useEffect, useRef
 } from 'react';
