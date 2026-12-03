@@ -334,8 +334,16 @@ export const defaultTheme = {
 
 type ThemeColors = `$${keyof typeof defaultTheme.colors}` | (string & {});
 
+const alphaHex = (opacity: number) => Math.round(Number(opacity) * 255).toString(16).padStart(2, '0');
+
 // Mixed in the browser, so the result follows theme overrides and works with semantic tokens.
-const withOpacity = (value: ThemeColors, opacity: number) => `color-mix(in srgb, ${value} ${+(Number(opacity) * 100).toFixed(2)}%, transparent)`;
+const withOpacity = (value: ThemeColors, opacity: number) => {
+  const color: string | undefined = (defaultTheme.colors as Record<string, string>)[value.replace('$', '')];
+  // a colour that is already transparent, such as $black500, gets the given opacity in place of its own;
+  // mixing would multiply the two
+  if (color && /^#[0-9a-f]{8}$/i.test(color)) return `${color.slice(0, 7).toLowerCase()}${alphaHex(opacity)}`;
+  return `color-mix(in srgb, ${value} ${+(Number(opacity) * 100).toFixed(2)}%, transparent)`;
+};
 
 export const {
   styled,

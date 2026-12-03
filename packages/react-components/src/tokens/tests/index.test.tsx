@@ -75,6 +75,8 @@ describe('transparent shades and opacity helpers', () => {
 
   test('opacity helpers reference the variable, so they follow the theme', () => {
     expect(declarations({ backgroundColorOpacity: ['$secondary500', 0.08] })).toBe('background-color:color-mix(in srgb, var(--twigs-colors-secondary500) 8%, transparent)');
+    // an already transparent colour takes the given opacity, as it did before
+    expect(declarations({ backgroundColorOpacity: ['$black500', 0.08] })).toBe('background-color:#00000014');
     expect(declarations({ colorOpacity: ['$text.default', 0.5] })).toBe('color:color-mix(in srgb, var(--twigs-colors-text-default) 50%, transparent)');
   });
 });
