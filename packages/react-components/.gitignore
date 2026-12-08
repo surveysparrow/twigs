@@ -53,3 +53,6 @@ Thumbs.db
 *.mov
 *.wmv
 
+# visual tests: the saved pictures (visual/__screenshots__) are in git, the results of a run are not
+visual/test-results/
+visual/report/

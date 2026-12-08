@@ -11,6 +11,10 @@
   "sideEffects": false,
   "scripts": {
     "test": "jest test",
+    "test:visual": "storybook build -o storybook-static --quiet && playwright test -c playwright.visual.config.ts",
+    "test:visual:update": "yarn test:visual --update-snapshots",
+    "test:stories": "VISUAL_DRY_RUN=1 yarn test:visual",
+    "test:visual:report": "playwright show-report visual/report",
     "eslint": "eslint . --ext .ts,.tsx",
     "eslint:fix": "eslint . --ext .ts,.tsx --fix",
     "storybook": "storybook dev -p 6006",
@@ -51,6 +55,7 @@
     "@babel/preset-env": "^7.21.5",
     "@babel/preset-react": "^7.18.6",
     "@babel/preset-typescript": "^7.21.5",
+    "@playwright/test": "1.55.0",
     "@rollup/plugin-alias": "^5.1.0",
     "@rollup/plugin-commonjs": "^25.0.4",
     "@rollup/plugin-node-resolve": "^15.2.1",
