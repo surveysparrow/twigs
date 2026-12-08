@@ -57,7 +57,7 @@ const CustomValue = (args) => {
             <Text
               css={{
                 color:
-                  val?.value === item.value ? '$neutral900' : '$neutral500',
+                  val?.value === item.value ? '$text.strong' : '$text.subtle',
                 paddingLeft: index === 0 ? 0 : '$2'
               }}
             >

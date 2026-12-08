@@ -18,19 +18,19 @@ const Template: ComponentStory<typeof Grid> = (args) => (
     <Box
       css={{
         height: 100,
-        backgroundColor: 'yellow'
+        backgroundColor: '$bg.attention.default'
       }}
     />
     <Box
       css={{
         height: 100,
-        backgroundColor: 'orange'
+        backgroundColor: '$bg.negative.default'
       }}
     />
     <Box
       css={{
         height: 100,
-        backgroundColor: 'green'
+        backgroundColor: '$bg.positive.default'
       }}
     />
   </Grid>
