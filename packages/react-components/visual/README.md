@@ -27,7 +27,9 @@ The first time, install the browser: `npx playwright install chromium`.
 - one picture per option of each control that can change a colour (each colour, each variant,
   each on/off switch such as disabled or loading), plus every colour and variant together;
 - for the default, and for each colour and variant, one picture with the mouse over the first
-  interactive element and one with keyboard focus on it.
+  interactive element and one with keyboard focus on it;
+- one picture with the popup open, if the story has one (a dialog, drawer, menu, list of options,
+  tooltip or toast). The test clicks the element that opens it, and if nothing opens, moves the mouse over it.
 
 Controls that only change size or position, such as `size` and `placement`, are left at their default.
 The list is `layoutControls` in the test. New stories and new options are picked up without changing the test.

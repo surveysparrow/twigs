@@ -47,6 +47,15 @@ const interactive = [
   '[role="slider"]', '[tabindex]:not([tabindex="-1"])'
 ].join(', ');
 
+/** What counts as an open popup: a dialog, a menu, a list of options, a tooltip, or anything else placed over the page. */
+const popup = [
+  '[role="dialog"]', '[role="alertdialog"]', '[role="menu"]', '[role="listbox"]', '[role="tooltip"]',
+  '[data-radix-popper-content-wrapper]', '.drawer-portal > *', '[data-testid="toast"]'
+].join(', ');
+
+/** What opens a popup, most likely first. The interactive elements come after the first one and before the last. */
+const popupTriggers = { first: '[aria-haspopup]:not([disabled])', last: '[data-state="closed"]' };
+
 /** Date pickers and calendars show today's date, so the clock is fixed. */
 const fixedDate = new Date('2026-01-15T10:00:00Z');
 
@@ -113,6 +122,14 @@ const readVariants = (page: Page, storyId: string) => page.evaluate(async ({
   ignored: everyControl ? ignoredControls : [...ignoredControls, ...layoutControls]
 }) as Promise<Variant[]>;
 
+/** Waits for the page to be drawn and for running animations to end. */
+const settle = (page: Page) => page.evaluate(async () => {
+  await new Promise((resolve) => { requestAnimationFrame(() => requestAnimationFrame(resolve)); });
+  // animations that end are allowed to end; ones that loop, such as a spinner, are frozen by the picture itself
+  const ending = document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
+  await Promise.all(ending.map((animation) => animation.finished.catch(() => undefined)));
+});
+
 /**
  * Sets the story back to its defaults, applies the given options and mounts the story again.
  * Mounting again matters: some components animate from one state to the next in steps timed by script
@@ -123,11 +140,7 @@ const showVariant = (page: Page, storyId: string, args: Variant['args']) => page
   await preview.onResetArgs({ storyId: id });
   await preview.onUpdateArgs({ storyId: id, updatedArgs });
   await preview.onForceRemount({ storyId: id });
-  await new Promise((resolve) => { requestAnimationFrame(() => requestAnimationFrame(resolve)); });
-  // animations that end are allowed to end; ones that loop, such as a spinner, are frozen by the picture itself
-  const ending = document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
-  await Promise.all(ending.map((animation) => animation.finished.catch(() => undefined)));
-}, { id: storyId, updatedArgs: args });
+}, { id: storyId, updatedArgs: args }).then(() => settle(page));
 
 /** Loads every weight of the font up front, so none arrives halfway through a story when an option first needs it. */
 const loadFonts = async (page: Page) => {
@@ -176,6 +189,49 @@ stories.forEach((story) => {
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     };
 
+    /**
+     * Opens the popup of the story, if it has one, and pictures it: a click on the element that opens it,
+     * and if nothing opens, the mouse over it.
+     */
+    const pictureOpen = async () => {
+      const root = page.locator('#storybook-root');
+      const selector = await [popupTriggers.first, interactive, popupTriggers.last].reduce(
+        async (found, candidate) => (await found) ?? (await root.locator(candidate).count() > 0 ? candidate : undefined),
+        Promise.resolve<string | undefined>(undefined)
+      );
+      if (!selector) return;
+      const target = root.locator(selector).first();
+      const visiblePopups = () => page.locator(popup).filter({ visible: true }).count();
+      const attempts = [
+        async () => {
+          // a link is not clicked: it would leave the story
+          if (await target.evaluate((element) => element.matches('a[href]'))) return;
+          await target.click({ timeout: 3000 });
+          // the mouse is taken away again, so the element behind the popup is not sometimes drawn as hovered
+          await page.mouse.move(0, 0);
+        },
+        () => target.hover({ timeout: 3000 })
+      ];
+
+      // eslint-disable-next-line no-restricted-syntax
+      for (const attempt of attempts) {
+        /* eslint-disable no-await-in-loop */
+        await showVariant(page, story.id, {});
+        if (await target.count() === 0 || !await target.isVisible()) return;
+        const before = await visiblePopups();
+        await attempt().catch(() => undefined);
+        const opened = await expect.poll(visiblePopups, { timeout: 1500 }).toBeGreaterThan(before).then(() => true, () => false);
+        if (opened) {
+          await settle(page);
+          await picture('open');
+          break;
+        }
+        await page.mouse.move(0, 0);
+        /* eslint-enable no-await-in-loop */
+      }
+      await page.mouse.move(0, 0);
+    };
+
     await page.clock.setFixedTime(fixedDate);
     await page.route('**/*', (route) => {
       const request = route.request();
@@ -220,6 +276,8 @@ stories.forEach((story) => {
       }
       /* eslint-enable no-await-in-loop */
     }
+
+    await pictureOpen();
 
     test.info().annotations.push({ type: 'pictures', description: String(pictures) });
     expect(pageErrors, 'errors thrown on the page').toEqual([]);
