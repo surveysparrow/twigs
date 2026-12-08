@@ -84,7 +84,7 @@ export const semanticTokens = {
   'border.inverse.subtle': { light: '$white400', dark: '$black400' },
   'border.inverse.default': { light: '$white500', dark: '$black500' },
   'border.inverse.strong': { light: '$white700', dark: '$black700' },
-  'border.control.focus': { light: '$primary500', dark: '$primary300' },
+  'border.control.focus': { light: '$primary300', dark: '$primary300' },
   'border.control.default': { light: '$neutral500', dark: '$secondary500' },
   'border.control.hover': { light: '$neutral700', dark: '$secondary400' },
   'border.control.disabled': { light: '$neutral200', dark: '$charcoal300' },

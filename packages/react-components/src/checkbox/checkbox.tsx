@@ -19,7 +19,7 @@ const TickIcon = () => {
     >
       <path
         d="M9 1.25L3.5 6.75L1 4.25"
-        stroke="white"
+        stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -39,7 +39,7 @@ const HorizontalLineIcon = () => {
     >
       <path
         d="M9 1H1"
-        stroke="white"
+        stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -49,30 +49,30 @@ const HorizontalLineIcon = () => {
 };
 
 const StyledCheckbox = styled(CheckboxPrimitive.Root, {
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$sm',
   display: 'flex',
   alignItems: 'center',
   flexShrink: '0',
   justifyContent: 'center',
-  border: '$borderWidths$xs solid $neutral700',
-  transition: 'all $transitions$2',
+  border: '$borderWidths$xs solid $border.neutral.emphasis',
+  transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   cursor: 'pointer',
 
   '&:disabled': {
     cursor: 'not-allowed',
     opacity: 0.4
   },
-  '&:hover:not(:disabled)': { border: '$borderWidths$xs solid $neutral700' },
+  '&:hover:not(:disabled)': { border: '$borderWidths$xs solid $border.control.hover' },
   '&:focus-visible': {
-    outline: 'none',
-    $$shadowColor: '$colors$primary300',
-    border: '$borderWidths$xs solid $neutral700',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    border: '$borderWidths$xs solid $border.control.hover',
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px'
   },
   '&:active, &[data-state="checked"], &[data-state="indeterminate"]': {
-    background: '$secondary500',
+    background: '$bg.support.surface.default',
     border: '$borderWidths$xs solid transparent'
   },
   '& .check-icon': {
@@ -106,7 +106,7 @@ const StyledCheckIconContainer = styled('span', {
 });
 
 const StyledIndicator = styled(CheckboxPrimitive.Indicator, {
-  color: '$white900',
+  color: '$icon.on-color',
   display: 'flex'
 });
 

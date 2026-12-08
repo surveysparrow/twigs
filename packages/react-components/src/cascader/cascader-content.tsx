@@ -319,8 +319,8 @@ export const CascaderContent = () => {
                 paddingTop: 0,
                 borderRadius: '$xl',
                 marginTop: '$2',
-                backgroundColor: '$white900',
-                border: '1px solid $colors$black300'
+                backgroundColor: '$bg.neutral.surface.default',
+                border: '1px solid $colors$border.neutral.default'
               }}
               className={prefixClassName('cascader__popover-content')}
             >

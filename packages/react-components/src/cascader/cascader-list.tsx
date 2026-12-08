@@ -14,7 +14,7 @@ const StyledUl = styled('ul', {
   variants: {
     withRightBorder: {
       true: {
-        borderRight: '1px solid $colors$neutral100'
+        borderRight: '1px solid $colors$border.neutral.subtle'
       }
     }
   }

@@ -4,7 +4,7 @@ import { CSS } from '@sparrowengg/twigs-stitches';
 import { styled, config } from '../stitches.config';
 
 const SeparatorRoot = styled(SeparatorPrimitive.Root, {
-  backgroundColor: '$neutral100',
+  backgroundColor: '$border.neutral.subtle',
   '&[data-orientation=horizontal]': { height: 1, width: '100%' },
   '&[data-orientation=vertical]': { height: '100%', width: 1 }
 });

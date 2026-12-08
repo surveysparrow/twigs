@@ -40,7 +40,7 @@ export const TimePicker = (props: AriaTimeFieldProps<TimeValue>) => {
         css={{
           display: 'inline-flex',
           width: 'auto',
-          background: '$black50',
+          background: '$bg.support.overlay.subtle',
           border: 'none',
           padding: '$4 $6',
           borderRadius: '$lg'

@@ -17,17 +17,17 @@ const StyledTitle = styled(AlertDialogPrimitive.Title, {
   display: 'flex',
   alignItems: 'center',
   margin: 0,
-  color: '$neutral900',
+  color: '$text.strong',
   fontSize: '$lg',
   lineHeight: '$lg',
   fontWeight: '$7',
   minHeight: '$18',
   padding: '$8 $12',
-  borderBottom: '$borderWidths$xs solid $neutral200'
+  borderBottom: '$borderWidths$xs solid $border.neutral.default'
 });
 
 const StyledDescription = styled(AlertDialogPrimitive.Description, {
-  color: '$neutral900',
+  color: '$text.strong',
   fontSize: '$md',
   lineHeight: '$md',
   padding: '$12',
@@ -35,7 +35,7 @@ const StyledDescription = styled(AlertDialogPrimitive.Description, {
 });
 
 const StyledOverlay = styled(AlertDialogPrimitive.Overlay, {
-  backgroundColor: '$black700',
+  backgroundColor: '$bg.scrim.default',
   position: 'fixed',
   inset: 0,
   zIndex: 9999,
@@ -45,10 +45,10 @@ const StyledOverlay = styled(AlertDialogPrimitive.Overlay, {
 });
 
 const StyledContent = styled(AlertDialogPrimitive.Content, {
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$2xl',
   boxShadow:
-    'hsl(206 22% 7% / 35%) 0px 10px 38px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px',
+    '$colors$shadow.strong 0px 10px 38px -10px, $colors$shadow.default 0px 10px 20px -15px',
   position: 'fixed',
   top: '50%',
   left: '50%',

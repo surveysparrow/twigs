@@ -9,10 +9,10 @@ const StyledContainer = styled(Flex, {
   alignItems: 'center',
   justifyContent: 'center',
   fontWeight: '$7',
-  backgroundColorOpacity: ['$accent500', 0.06],
+  backgroundColor: '$bg.accent.subtle',
   borderBottomStyle: 'solid',
   borderBottomWidth: '$xs',
-  borderColorOpacity: ['$accent500', 0.15]
+  borderColor: '$border.accent.subtle'
 });
 
 const StyledCounter = styled(Text, {
@@ -20,7 +20,7 @@ const StyledCounter = styled(Text, {
   width: '$5',
   borderWidth: '$xs',
   borderStyle: 'solid',
-  borderColor: '$neutral700',
+  borderColor: '$border.neutral.strong',
   borderRadius: '$round',
   display: 'flex',
   alignItems: 'center',
@@ -38,7 +38,7 @@ const StyledStep = styled('button', {
   gap: '$4',
   alignItems: 'center',
   justifyContent: 'center',
-  color: '$neutral400',
+  color: '$text.disabled',
   fontWeight: '$7',
   padding: '0px !important',
   [`& ${StyledCounter}`]: {
@@ -47,19 +47,21 @@ const StyledStep = styled('button', {
   variants: {
     active: {
       true: {
-        borderColor: '$accent500',
-        color: '$accent500',
+        borderColor: '$border.accent.strong',
+        color: '$text.accent.default',
         [`& ${StyledCounter}`]: {
-          borderColor: '$accent500',
+          borderColor: '$border.accent.strong',
           fontWeight: '$7'
         }
       }
     },
     completed: {
       true: {
-        color: '$neutral700',
+        color: '$text.muted',
         [`& ${StyledCounter}`]: {
-          backgroundColor: '$neutral700'
+          backgroundColor: '$bg.support.surface.emphasis',
+          borderColor: '$bg.support.surface.emphasis',
+          color: '$icon.on-color'
         }
       }
     },
@@ -82,7 +84,7 @@ type StepperCountProps = {
 const StepperCount = ({ completed, label }: StepperCountProps) => {
   return (
     <StyledCounter>
-      {completed ? <TickIcon size={14} color="#fff" /> : label}
+      {completed ? <TickIcon size={14} color="currentColor" /> : label}
     </StyledCounter>
   );
 };

@@ -112,7 +112,7 @@ export const DatePicker = ({
           css={{
             display: 'inline-flex',
             width: 'auto',
-            background: '$black50',
+            background: '$bg.support.overlay.subtle',
             border: 'none',
             padding: '$4 $6',
             borderRadius: '$lg',
@@ -139,7 +139,7 @@ export const DatePicker = ({
               size="md"
               css={{
                 background: 'none',
-                color: '$black900'
+                color: '$icon.support.default'
               }}
               type="button"
               icon={<CalendarIcon />}

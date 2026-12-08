@@ -118,7 +118,8 @@ export const CalendarRange = ({
         css={{
           borderRadius: '$2xl',
           border: '1px solid',
-          borderColor: '$neutral300',
+          borderColor: '$border.neutral.default',
+          backgroundColor: '$bg.neutral.surface.default',
           maxWidth: 'max-content',
           ...containerCSS
         }}
@@ -165,14 +166,14 @@ export const CalendarRange = ({
                 justifyContent="space-between"
                 css={{
                   borderTop: '1px solid',
-                  borderColor: '$neutral200',
+                  borderColor: '$border.neutral.default',
                   padding: '$6 $8'
                 }}
               >
                 <Text
                   weight="bold"
                   css={{
-                    color: '$neutral700'
+                    color: '$text.default'
                   }}
                 >
                   {state.value?.start

@@ -16,30 +16,31 @@ const StyledThumb = styled(RadixSlider.Thumb, {
   display: 'block',
   width: '20px',
   height: '20px',
-  backgroundColor: '$primary800',
+  backgroundColor: '$bg.brand.surface.default',
   borderRadius: '50%',
   boxShadow: '0 0 0px transparent',
-  transition: 'all 0.25s ease',
+  transition: 'all 0.25s ease, outline 0s, outline-offset 0s',
 
   '&[data-disabled]': {
     cursor: 'not-allowed'
   },
 
   '&:hover:not([data-disabled])': {
-    $$shadowColor: '$colors$primary300',
+    $$shadowColor: '$colors$border.control.focus',
     boxShadow: '0 0 10px $$shadowColor',
-    backgroundColor: '$primary900'
+    backgroundColor: '$bg.brand.surface.emphasis'
   },
 
   '&:focus': {
-    $$shadowColor: '$colors$primary300',
-    boxShadow: '0 0 0 2px $$shadowColor',
-    outline: 'none'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px'
   }
 });
 
 const StyledTrack = styled(RadixSlider.Track, {
-  backgroundColor: '$accent100',
+  backgroundColor: '$bg.accent.default',
   position: 'relative',
   flexGrow: '1',
   borderRadius: '9999px',
@@ -98,7 +99,7 @@ const StyledRoot = styled(RadixSlider.Root, {
 
 const StyledRange = styled(RadixSlider.Range, {
   position: 'absolute',
-  backgroundColor: '$primary800',
+  backgroundColor: '$bg.brand.surface.default',
   borderRadius: '9999px',
   height: '100%'
 });

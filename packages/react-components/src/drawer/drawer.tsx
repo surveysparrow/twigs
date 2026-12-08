@@ -14,7 +14,7 @@ const StyledDrawerBackdrop = styled(Box, {
   height: '100vh',
   visibility: 'hidden',
   opacity: 0,
-  background: '$black600',
+  background: '$bg.scrim.default',
   pointerEvents: 'auto',
   transition:
     'opacity 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.3s',
@@ -45,7 +45,7 @@ const StyledDrawer = styled(Box, {
   boxShadow: '$sm',
   width: '100%',
   height: '100%',
-  background: '$white900',
+  background: '$bg.neutral.surface.default',
   zIndex: '10000',
   pointerEvents: 'auto',
   // One duration for every drawer: `.transitioning.open` also matches drawers
@@ -154,7 +154,7 @@ const StyledDrawerHeader = styled('header', {
   paddingInlineEnd: '$12',
   paddingTop: '$8',
   paddingBottom: '$8',
-  borderBottom: '$borderWidths$xs solid $neutral200'
+  borderBottom: '$borderWidths$xs solid $border.neutral.default'
 });
 
 const StyledDrawerFooter = styled('footer', {
@@ -166,7 +166,7 @@ const StyledDrawerFooter = styled('footer', {
   paddingInlineEnd: '$12',
   paddingTop: '$8',
   paddingBottom: '$8',
-  borderTop: '$borderWidths$xs solid $neutral200'
+  borderTop: '$borderWidths$xs solid $border.neutral.default'
 });
 
 const StyledDrawerBody = styled(Box, {

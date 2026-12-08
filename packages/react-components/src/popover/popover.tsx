@@ -26,10 +26,11 @@ export const PopoverContent = styled(PopoverPrimitive.Content, {
   width: 260,
   zIndex: 100,
   borderRadius: '$md',
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   animationDuration: '400ms',
   boxShadow:
-    'hsl(206 22% 7% / 35%) 0px 10px 38px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px',
+    '0px 8px 12px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 1px 1px 0px $colors$shadow.subtle',
+  border: '0.5px solid $colors$border.neutral.default',
   animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   willChange: 'transform, opacity',
   '&[data-state="open"]': {
@@ -41,7 +42,7 @@ export const PopoverContent = styled(PopoverPrimitive.Content, {
 });
 
 export const PopoverArrow = styled(PopoverPrimitive.Arrow, {
-  fill: 'white'
+  fill: '$bg.neutral.surface.default'
 });
 
 export const PopoverClose = styled(PopoverPrimitive.Close, {

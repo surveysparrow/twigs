@@ -34,7 +34,7 @@ const StyledLoadingIndicator = styled('li', {
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
-  color: '$neutral800',
+  color: '$text.default',
   fontSize: '$sm',
   lineHeight: '$sm'
 });
@@ -45,7 +45,7 @@ const StyledNoResults = styled('div', {
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
-  color: '$neutral800',
+  color: '$text.default',
   fontSize: '$sm',
   lineHeight: '$sm'
 });

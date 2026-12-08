@@ -17,8 +17,7 @@ export type AvatarGroupProps = {
 const AvatarOverlay = styled('div', {
   height: '100%',
   width: '100%',
-  background: '$colors$black900',
-  opacity: 0.5,
+  background: '$bg.scrim.default',
   zIndex: 2,
   position: 'absolute',
   left: 0,
@@ -32,7 +31,7 @@ const AvatarOverlayText = styled('span', {
   alignItems: 'center',
   justifyContent: 'center',
   zIndex: 3,
-  color: '$colors$white900',
+  color: '$text.on-color',
   position: 'absolute',
   left: 0,
   top: 0,
@@ -72,7 +71,7 @@ const AvatarOverlayText = styled('span', {
 });
 
 const AvatarNestedItem = styled('div', {
-  borderColor: '$colors$white900',
+  borderColor: '$bg.neutral.surface.default',
   borderStyle: 'solid',
   borderRadius: '100%',
   zIndex: 0,

@@ -6,7 +6,7 @@ import React, {
 import { config, styled } from '../stitches.config';
 
 const defaultStyle: CSS<typeof config> = {
-  color: '$neutral800',
+  color: '$text.default',
   fontWeight: 'inherit',
   textDecoration: 'none',
   display: 'inline-block',

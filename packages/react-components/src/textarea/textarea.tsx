@@ -17,34 +17,35 @@ import { Text } from '../text';
 
 const StyledTextarea = styled('textarea', {
   width: '100%',
-  color: '$neutral900',
+  color: '$text.strong',
   borderWidth: '$xs',
   borderStyle: 'solid',
   borderColor: 'transparent',
-  transition: 'all $transitions$2',
+  transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   '&::placeholder': {
-    color: '$neutral500'
+    color: '$text.subtle'
   },
   '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
-    background: '$white900',
+    background: '$bg.neutral.surface.default',
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColorOpacity: ['$secondary500', 0.4]
+    borderColor: '$border.neutral.emphasis'
   },
   '&:focus, &:active:not(:disabled)': {
-    $$shadowColor: '$colors$primary300',
-    outline: 'none',
-    background: '$white900',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px',
+    background: '$bg.neutral.surface.default'
   },
   '&:disabled': {
-    color: '$neutral700',
-    backgroundColorOpacity: ['$neutral500', 0.06],
+    color: '$text.strong',
+    backgroundColor: '$bg.support.overlay.subtle',
     cursor: 'not-allowed',
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColor: '$neutral200',
+    borderColor: '$border.neutral.default',
+    opacity: 0.6,
     '&:hover': {
       boxShadow: 'none'
     }
@@ -90,18 +91,18 @@ const StyledTextarea = styled('textarea', {
     },
     variant: {
       default: {
-        background: '$white900',
+        background: '$bg.neutral.surface.default',
         borderWidth: '$xs',
         borderStyle: 'solid',
-        borderColorOpacity: ['$black900', 0.15],
+        borderColor: '$border.neutral.default',
         '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
           borderWidth: '$xs',
           borderStyle: 'solid',
-          borderColor: '$neutral400'
+          borderColor: '$border.neutral.emphasis'
         }
       },
       filled: {
-        backgroundColorOpacity: ['$secondary500', 0.06]
+        backgroundColor: '$bg.support.overlay.subtle'
       }
     }
   },
@@ -173,7 +174,7 @@ export const Textarea: FunctionComponent<TextareaProps> = forwardRef(
       return (
         <Text
           css={{
-            color: '$neutral700',
+            color: '$text.muted',
             ...(!label ? { marginLeft: 'auto' } : {})
           }}
           data-testid="textarea-char-count"

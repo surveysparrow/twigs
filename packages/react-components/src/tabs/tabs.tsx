@@ -16,7 +16,7 @@ const StyledTrigger = styled(TabsPrimitive.Trigger, {
   all: 'unset',
   cursor: 'pointer',
   fontFamily: 'inherit',
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   paddingInlineStart: '$8',
   paddingInlineEnd: '$8',
   paddingTop: '$4',
@@ -27,29 +27,30 @@ const StyledTrigger = styled(TabsPrimitive.Trigger, {
   fontSize: '$md',
   fontWeight: '$7',
   lineHeight: '$md',
-  color: '$neutral800',
+  color: '$text.default',
   userSelect: 'none',
   borderBottom: '3px solid transparent',
-  '&:hover': { color: '$neutral900' },
+  '&:hover': { color: '$text.strong' },
   '&[data-state="active"]': {
-    color: '$primary500',
+    color: '$text.brand.default',
     borderBottom: '3px solid currentColor'
   },
   '&:disabled': {
-    color: '$neutral700',
+    color: '$text.muted',
     cursor: 'not-allowed'
   },
   '&:focus-visible': {
     position: 'relative',
-    $$shadowColor: '$colors$primary300',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px'
   }
 });
 
 const StyledContent = styled(TabsPrimitive.Content, {
   flexGrow: 1,
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   outline: 'none',
   padding: '$8'
 });

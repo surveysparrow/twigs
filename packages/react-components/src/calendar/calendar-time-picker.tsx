@@ -224,7 +224,8 @@ export const CalendarTimePicker = ({
         css={{
           width: '200px',
           padding: 0,
-          border: '1px solid $neutral300',
+          border: '1px solid $border.neutral.default',
+          backgroundColor: '$bg.neutral.surface.default',
           borderRadius: '$xl'
         }}
       >
@@ -239,7 +240,7 @@ export const CalendarTimePicker = ({
             weight="medium"
             css={{
               lineHeight: '$sm',
-              color: '$neutral600'
+              color: '$text.default'
             }}
           >
             {timeValue.hour}
@@ -257,8 +258,8 @@ export const CalendarTimePicker = ({
           css={{
             height: '200px',
             padding: '$4 0',
-            borderBottom: '1px solid $neutral100',
-            borderTop: '1px solid $neutral100'
+            borderBottom: '1px solid $border.neutral.default',
+            borderTop: '1px solid $border.neutral.subtle'
           }}
           ref={columnsContainerRef}
         >
@@ -472,7 +473,7 @@ const Column = styled(Flex, {
     hasBorderRight: {
       true: {
         borderRight: '1px solid',
-        borderColorOpacity: ['$secondary500', 0.08]
+        borderColor: '$border.neutral.subtle'
       },
       false: {}
     }

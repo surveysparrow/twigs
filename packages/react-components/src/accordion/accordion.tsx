@@ -9,15 +9,15 @@ const StyledTrigger = styled(AccordionPrimitive.Trigger, {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  color: '$neutral900',
-  backgroundColor: 'white',
+  color: '$text.strong',
+  backgroundColor: '$bg.neutral.surface.default',
   fontWeight: '$7',
   paddingInlineStart: '$8',
   paddingInlineEnd: '$8',
   paddingTop: '$2',
   paddingBottom: '$2',
   '&:hover:not([data-disabled])': {
-    backgroundColorOpacity: ['$primary500', 0.04]
+    backgroundColor: '$bg.brand.overlay.subtle'
   },
   '&:focus-visible': {
     outline: 'none'
@@ -44,16 +44,17 @@ const Accordion = styled(AccordionPrimitive.Root, {
 
 const AccordionItem = styled(AccordionPrimitive.Item, {
   overflow: 'hidden',
-  borderBottom: '$borderWidths$xs solid $black200',
+  borderBottom: '$borderWidths$xs solid $border.neutral.default',
   '&:first-child': {
     marginTop: 0
   },
   '&:has(button:focus-visible)': {
     position: 'relative',
     zIndex: 1,
-    $$shadowColor: '$colors$primary300',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px'
   },
   '&[data-disabled]': {
     opacity: '0.4'
@@ -72,7 +73,7 @@ type AccordionTriggerProps = React.ComponentPropsWithoutRef<
 const IconWrapper = styled('span', {
   display: 'inline-flex',
   alignItems: 'center',
-  color: '$neutral800',
+  color: '$icon.default',
   transition: 'transform 300ms cubic-bezier(0.87, 0, 0.13, 1)',
 
   variants: {
@@ -124,7 +125,7 @@ const slideUp = keyframes({
 const StyledContent = styled(AccordionPrimitive.Content, {
   overflow: 'hidden',
   fontSize: 15,
-  backgroundColor: 'white',
+  backgroundColor: '$bg.neutral.surface.default',
   paddingInlineStart: '$8',
   paddingInlineEnd: '$8',
   '&[data-state="open"]': {

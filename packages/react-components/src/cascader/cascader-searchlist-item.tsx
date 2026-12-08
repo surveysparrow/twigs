@@ -7,7 +7,7 @@ import { CascaderNode } from './cascader-node';
 
 const StyledLi = styled('li', {
   padding: '$3 $6',
-  color: '$neutral800',
+  color: '$text.default',
   height: '32px',
   cursor: 'pointer',
 
@@ -16,14 +16,14 @@ const StyledLi = styled('li', {
   },
 
   '&:hover': {
-    backgroundColorOpacity: ['$primary500', 0.1]
+    backgroundColor: '$bg.support.overlay.subtle'
   },
 
   variants: {
     focused: {
       true: {
-        outline: '1px solid $colors$primary500',
-        backgroundColorOpacity: ['$primary500', 0.1],
+        outline: '1px solid $colors$border.control.focus',
+        backgroundColor: '$bg.brand.overlay.default',
         outlineOffset: '-1px'
       }
     },
@@ -60,7 +60,7 @@ export const CascaderSearchListItem = ({
     <StyledLi
       css={{
         padding: '$3 $6',
-        color: '$neutral800'
+        color: '$text.default'
       }}
       onClick={onClick}
       role="option"
@@ -182,7 +182,7 @@ const highLight = (text: string, searchValue: string) => {
         className={prefixClassName('cascader__search-list-highlighted-text')}
         css={{
           fontWeight: '$5',
-          backgroundColor: '$primary100',
+          backgroundColor: '$bg.brand.overlay.default',
           borderRadius: '$md',
           paddingLeft,
           paddingRight

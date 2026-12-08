@@ -25,10 +25,10 @@ const slideLeftAndFade = keyframes({
 const StyledHoverCardContent = styled(HoverCardPrimitive.Content, {
   padding: '$4',
   width: 300,
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   boxShadow:
-    '0px 8px 12px 0px #0000000F, 0px 2px 5px 0px #0000000F, 0px 1px 1px 0px #0000000F',
-  border: '0.5px solid #00000026',
+    '0px 8px 12px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 1px 1px 0px $colors$shadow.subtle',
+  border: '0.5px solid $colors$border.neutral.default',
   borderRadius: '$xl',
   animationDuration: '400ms',
   animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
@@ -41,7 +41,7 @@ const StyledHoverCardContent = styled(HoverCardPrimitive.Content, {
   }
 });
 export const StyledHoverCardArrow = styled(HoverCardPrimitive.Arrow, {
-  fill: 'white'
+  fill: '$bg.neutral.surface.default'
 });
 
 export type HoverCardContentProps = {
