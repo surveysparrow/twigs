@@ -1,6 +1,5 @@
 import * as LabelPrimitive from '@radix-ui/react-label';
 import { InfoIcon } from '@sparrowengg/twigs-react-icons';
-import { ComponentProps } from '@sparrowengg/twigs-stitches';
 import React, {
   FunctionComponent,
   ReactElement,
@@ -8,6 +7,7 @@ import React, {
   forwardRef,
   isValidElement
 } from 'react';
+import { ComponentProps } from '../stitches';
 import { Flex } from '../flex';
 import { styled } from '../stitches.config';
 import { Text } from '../text';

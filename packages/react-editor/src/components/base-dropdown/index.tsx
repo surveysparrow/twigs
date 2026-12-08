@@ -5,9 +5,8 @@ import {
   MenuTextMatch
 } from '@lexical/react/LexicalTypeaheadMenuPlugin';
 import {
-  Box, Button, config, styled
+  Box, Button, config, CSS, styled
 } from '@sparrowengg/twigs-react';
-import { CSS } from '@sparrowengg/twigs-stitches';
 import { LexicalEditor, TextNode } from 'lexical';
 import React, {
   ReactNode,

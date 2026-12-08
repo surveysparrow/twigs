@@ -74,7 +74,6 @@
     "@rollup/plugin-typescript": "^12.1.2",
     "@sparrowengg/twigs-react": "*",
     "@sparrowengg/twigs-react-icons": "*",
-    "@sparrowengg/twigs-stitches": "0.1.0",
     "@storybook/addon-a11y": "^7.0.8",
     "@storybook/addon-actions": "^7.0.8",
     "@storybook/addon-essentials": "^7.0.8",

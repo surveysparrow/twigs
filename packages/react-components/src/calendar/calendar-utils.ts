@@ -1,7 +1,7 @@
-import { CSS } from '@sparrowengg/twigs-stitches';
 import { ReactNode, createContext, useContext } from 'react';
 import { DateValue } from 'react-aria';
 import { CalendarState } from 'react-stately';
+import { CSS } from '../stitches';
 import { config } from '../stitches.config';
 import { TextProps } from '../text';
 

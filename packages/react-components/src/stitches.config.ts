@@ -1,4 +1,4 @@
-import { createStitches } from '@sparrowengg/twigs-stitches';
+import { createStitches } from './stitches';
 import { alphaColors, semanticColors } from './tokens';
 import { darkThemeClass } from './theme-provider/dark-class';
 

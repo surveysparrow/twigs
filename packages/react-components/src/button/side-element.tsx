@@ -1,4 +1,3 @@
-import { CSS } from '@sparrowengg/twigs-stitches';
 import clsx from 'clsx';
 import React, {
   ReactElement,
@@ -8,6 +7,7 @@ import React, {
   useRef
 } from 'react';
 import { CSSTransition } from 'react-transition-group';
+import { CSS } from '../stitches';
 import {
   CircleLoader,
   CircleLoaderProps,

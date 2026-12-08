@@ -42,3 +42,6 @@ export * from './stack';
 export * from './separator';
 
 export * from './stitches.config';
+export type {
+  CSS, VariantProps, ComponentProps, ScaleValue
+} from './stitches';

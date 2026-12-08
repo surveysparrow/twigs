@@ -1,0 +1,9 @@
+{
+  "testEnvironment": "node",
+  "testMatch": ["<rootDir>/src/stitches/tests/**/*.js"],
+  "testPathIgnorePatterns": ["<rootDir>/src/stitches/tests/setup.js"],
+  "transform": {
+    "^.+\\.jsx?$": ["@swc/jest"]
+  },
+  "setupFilesAfterEnv": ["<rootDir>/src/stitches/tests/setup.js"]
+}

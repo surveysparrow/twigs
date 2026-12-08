@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import * as SeparatorPrimitive from '@radix-ui/react-separator';
-import { CSS } from '@sparrowengg/twigs-stitches';
+import { CSS } from '../stitches';
 import { styled, config } from '../stitches.config';
 
 const SeparatorRoot = styled(SeparatorPrimitive.Root, {

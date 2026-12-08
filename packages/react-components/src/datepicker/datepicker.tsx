@@ -1,11 +1,11 @@
 import { CalendarIcon } from '@sparrowengg/twigs-react-icons';
 import { prefixClassName } from '@src/utils';
-import { CSS } from '@sparrowengg/twigs-stitches';
 import {
   ComponentProps, ReactNode, useEffect, useRef
 } from 'react';
 import { AriaDatePickerProps, DateValue, useDatePicker } from 'react-aria';
 import { CalendarState, DateSegment, useDatePickerState } from 'react-stately';
+import { CSS } from '../stitches';
 import { Box } from '../box';
 import { IconButton } from '../button';
 import { Calendar } from '../calendar';

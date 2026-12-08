@@ -26,5 +26,6 @@
     "^@src/(.*)": "<rootDir>/src/$1",
     "^lodash-es$": "lodash"
   },
+  "testPathIgnorePatterns": ["/node_modules/", "<rootDir>/src/stitches/"],
   "setupFiles": ["./setup-tests.ts"]
 }

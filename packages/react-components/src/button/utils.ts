@@ -1,5 +1,5 @@
-import { CSS } from '@sparrowengg/twigs-stitches';
 import { prefixClassName } from '@src/utils';
+import { CSS } from '../stitches';
 import { ButtonBaseProps, ButtonProps } from './button';
 import { CircleLoaderProps, LineLoaderProps } from '../loader';
 import { config } from '../stitches.config';

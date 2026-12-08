@@ -4,11 +4,11 @@ import {
   endOfMonth,
   getWeeksInMonth
 } from '@internationalized/date';
-import { CSS } from '@sparrowengg/twigs-stitches';
 import { useId } from 'react';
 import { useCalendarGrid, useLocale } from 'react-aria';
 import { CalendarState, RangeCalendarState } from 'react-stately';
 import { prefixClassName } from '@src/utils';
+import { CSS } from '../stitches';
 import { Box } from '../box';
 import { config } from '../stitches.config';
 import { CalendarCell } from './calendar-cell';

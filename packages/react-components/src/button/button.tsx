@@ -1,6 +1,6 @@
 import React, { ReactElement, ComponentProps } from 'react';
 import clsx from 'clsx';
-import { ScaleValue } from '@sparrowengg/twigs-stitches';
+import { ScaleValue } from '../stitches';
 import { config, keyframes, styled } from '../stitches.config';
 import { ButtonSideElement } from './side-element';
 import {
