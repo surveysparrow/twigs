@@ -16,6 +16,7 @@ const classes = new Set<string>();
     }
   }
 };
+(global as any).getComputedStyle = () => ({ getPropertyValue: () => '' });
 
 const htmlThemeClass = () => Array.from(classes).find((name) => name.startsWith('twigs-t-')) as string;
 
@@ -51,6 +52,30 @@ describe('applying the theme', () => {
 
     applyTheme(themeClass(perMode, 'dark'), 'dark');
     expect(getCssText()).toContain(`.${htmlThemeClass()}{--twigs-colors-sidebarBg:#1C1F24}`);
+  });
+});
+
+describe('changing the mode', () => {
+  const afterTheSwitch = () => new Promise((resolve) => { setTimeout(resolve, 50); });
+
+  test('transitions are off while the mode changes, and back on right after', async () => {
+    applyTheme(null, 'light');
+    await afterTheSwitch();
+
+    applyTheme(null, 'dark');
+    expect(classes.has('twigs-no-transition')).toBe(true);
+    expect(getCssText()).toContain('.twigs-no-transition *::after{transition:none !important}');
+
+    await afterTheSwitch();
+    expect(classes.has('twigs-no-transition')).toBe(false);
+  });
+
+  test('transitions are left alone when the mode stays the same', async () => {
+    applyTheme(null, 'dark');
+    await afterTheSwitch();
+
+    applyTheme(themeClass({ colors: { sidebarBg: '#222222' } }, 'dark'), 'dark');
+    expect(classes.has('twigs-no-transition')).toBe(false);
   });
 });
 
