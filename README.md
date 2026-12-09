@@ -21,7 +21,7 @@ Twigs uses [Stitches](https://stitches.dev/) and [Radix](https://radix-ui.com/) 
 Storybook is configured for components and icons, so you can run `yarn storybook` from the respective directory to start a development view.
 
 ```
-$ git clone https://github.com/surveysparrow/twigs.git
+$ git clone https://github.com/surveysparrow-oss/twigs.git
 $ cd twigs
 $ yarn
 $ yarn build
