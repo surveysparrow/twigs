@@ -136,7 +136,8 @@ export const Calendar = ({
         {...calendarProps}
         css={{
           borderRadius: CALENDAR_SIZE_TO_BORDER_RADIUS[size],
-          border: '1px solid $black400',
+          border: '1px solid $border.neutral.default',
+          backgroundColor: '$bg.neutral.surface.default',
           ...containerCSS
         }}
         ref={ref}
@@ -208,7 +209,7 @@ export const Calendar = ({
                 <Text
                   weight="bold"
                   css={{
-                    color: '$neutral700'
+                    color: '$text.default'
                   }}
                 >
                   {state?.value && (

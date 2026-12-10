@@ -57,8 +57,8 @@ export default function EmailAgent() {
             onActiveStateChange={(active: boolean) => setSelectedTone(active ? "1" : undefined)}
             css={{
               borderRadius: "99px",
-              backgroundColor: selectedTone === "1" ? "$neutral50 !important" : null,
-              borderColor: selectedTone === "1" ? "$secondary400 !important" : null,
+              backgroundColor: selectedTone === "1" ? "$neutral50 !important" : undefined,
+              borderColor: selectedTone === "1" ? "$secondary400 !important" : undefined,
             }}
             > <Text css={{ padding: "6px", "@media (min-width: 1600px)": {
               paddingLeft: "12px",
@@ -72,8 +72,8 @@ export default function EmailAgent() {
             onActiveStateChange={(active: boolean) => setSelectedTone(active ? "2" : undefined)}
             css={{
               borderRadius: "99px",
-              backgroundColor: selectedTone === "2" ? "$neutral50 !important" : null,
-              borderColor: selectedTone === "2" ? "$secondary400 !important" : null,
+              backgroundColor: selectedTone === "2" ? "$neutral50 !important" : undefined,
+              borderColor: selectedTone === "2" ? "$secondary400 !important" : undefined,
             }}
             > <Text css={{ padding: "6px", "@media (min-width: 1600px)": {
               paddingLeft: "12px",
@@ -87,8 +87,8 @@ export default function EmailAgent() {
             onActiveStateChange={(active: boolean) => setSelectedTone(active ? "3" : undefined)}
             css={{
               borderRadius: "99px",
-              backgroundColor: selectedTone === "3" ? "$neutral50 !important" : null,
-              borderColor: selectedTone === "3" ? "$secondary400 !important" : null,
+              backgroundColor: selectedTone === "3" ? "$neutral50 !important" : undefined,
+              borderColor: selectedTone === "3" ? "$secondary400 !important" : undefined,
               "@media (max-width: 1024px)": {
                 display: "none",
               },
@@ -144,10 +144,10 @@ export default function EmailAgent() {
             }}
           />
         <Flex gap="$4" css={{ paddingTop: "$10" }}>
-        <Button variant="default" size="md" css={{textWrap: "nowrap"}}>
+        <Button variant="solid" size="md" css={{textWrap: "nowrap"}}>
           Save Changes
         </Button>
-        <Button variant="filled" color="default" size="md">
+        <Button variant="solid" color="default" size="md">
           Discard
         </Button>
       </Flex>

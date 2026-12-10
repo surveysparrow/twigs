@@ -31,7 +31,7 @@ export type FormInputProps = {
 } & InputProps;
 
 export const StyledError = styled(FormHelperText, {
-  color: '$negative500 !important',
+  color: '$text.negative.default !important',
   marginTop: '$2'
 });
 
@@ -71,7 +71,7 @@ export const FormInput: FunctionComponent<FormInputProps> = forwardRef(
       return (
         <Text
           css={{
-            color: '$neutral700',
+            color: '$text.muted',
             ...(!label ? { marginLeft: 'auto' } : {})
           }}
           id={`${inputId}-char-count`}

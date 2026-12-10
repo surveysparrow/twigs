@@ -71,7 +71,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:surveysparrow/twigs.git"
+    "url": "git@github.com:surveysparrow-oss/twigs.git"
   },
   "keywords": [
     "react",

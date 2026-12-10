@@ -16,5 +16,5 @@
       "@src/*": ["./src/*"],
     }
   },
-  "exclude": ["src/**/tests", "node_modules", "dist"]
+  "exclude": ["src/**/tests", "node_modules", "dist", "src/stitches/core"]
 }

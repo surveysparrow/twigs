@@ -4,7 +4,7 @@ import { styled } from '../stitches.config';
 
 const StyledThumb = styled(SwitchPrimitive.Thumb, {
   display: 'block',
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$pill',
   width: '$3',
   height: '$3',
@@ -20,26 +20,23 @@ const StyledSwitch = styled(SwitchPrimitive.Root, {
   all: 'unset',
   boxSizing: 'border-box',
   cursor: 'pointer',
-  backgroundColor: '$neutral400',
+  backgroundColor: '$bg.neutral.surface.emphasis',
   borderRadius: '$pill',
   position: 'relative',
-  WebkitTapHighlightColor: 'rgba(0, 0, 0, 0)',
-  transition: 'all $transitions$2',
+  WebkitTapHighlightColor: 'transparent',
+  transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   '&:focus-visible': {
-    $$shadowColor: '$colors$primary300',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px'
   },
   '&[data-disabled]': {
-    background: '$neutral200',
+    opacity: 0.4,
     cursor: 'not-allowed'
   },
   '&[data-state="checked"]': {
-    backgroundColor: '$primary500',
-    '&[data-disabled]': {
-      background: '$primary100',
-      cursor: 'not-allowed'
-    }
+    backgroundColor: '$bg.brand.surface.default'
   },
   variants: {
     size: {

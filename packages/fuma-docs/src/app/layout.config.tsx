@@ -38,7 +38,7 @@ export const baseOptions: BaseLayoutProps = {
       secondary: true,
     },
   ],
-  githubUrl: "https://github.com/surveysparrow/twigs",
+  githubUrl: "https://github.com/surveysparrow-oss/twigs",
   themeSwitch: {
     enabled: false,
   },

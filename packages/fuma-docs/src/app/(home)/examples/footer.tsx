@@ -80,7 +80,7 @@ export default function Footer() {
           <div className="flex flex-col gap-6 order-3">
             {/* GitHub Link */}
             <a
-              href="https://github.com/surveysparrow/twigs"
+              href="https://github.com/surveysparrow-oss/twigs"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#F1F5F9] rounded-2xl p-8 flex-1 flex items-center justify-center group transition-colors"

@@ -75,31 +75,31 @@ const StyledAlert = styled(Box, {
     },
     status: {
       [STATUSES.success.name]: {
-        backgroundColor: '$positive50',
-        borderColor: '$positive200',
+        backgroundColor: '$bg.positive.subtle',
+        borderColor: '$border.positive.default',
         [`${StyledAlertIcon} svg`]: {
-          color: '$positive500'
+          color: '$icon.positive.default'
         }
       },
       [STATUSES.info.name]: {
-        backgroundColorOpacity: ['$accent500', 0.04],
-        borderColorOpacity: ['$accent500', 0.2],
+        backgroundColor: '$bg.accent.subtle',
+        borderColor: '$border.accent.default',
         [`${StyledAlertIcon} svg`]: {
-          color: '$accent500'
+          color: '$icon.accent.default'
         }
       },
       [STATUSES.error.name]: {
-        backgroundColor: '$negative100',
-        borderColor: '$negative200',
+        backgroundColor: '$bg.negative.subtle',
+        borderColor: '$border.negative.subtle',
         [`${StyledAlertIcon} svg`]: {
-          color: '$negative500'
+          color: '$icon.negative.default'
         }
       },
       [STATUSES.warning.name]: {
-        backgroundColor: '$warning100',
-        borderColor: '$warning200',
+        backgroundColor: '$bg.attention.subtle',
+        borderColor: '$border.attention.subtle',
         [`${StyledAlertIcon} svg`]: {
-          color: '$warning600'
+          color: '$icon.attention.default'
         }
       }
     }
@@ -111,7 +111,7 @@ const StyledAlert = styled(Box, {
 });
 
 export type AlertProps = {
-  children: React.ReactElement;
+  children: React.ReactNode;
   closable?: boolean;
   onClose?: React.MouseEventHandler<HTMLButtonElement>;
   status: 'info' | 'error' | 'success' | 'warning';

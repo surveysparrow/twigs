@@ -1,12 +1,12 @@
 import { Slot } from '@radix-ui/react-slot';
-import { CSS } from '@stitches/react';
 import React, {
   ComponentProps, ForwardedRef, ReactNode, Ref
 } from 'react';
+import { CSS } from '../stitches';
 import { config, styled } from '../stitches.config';
 
 const defaultStyle: CSS<typeof config> = {
-  color: '$neutral800',
+  color: '$text.default',
   fontWeight: 'inherit',
   textDecoration: 'none',
   display: 'inline-block',

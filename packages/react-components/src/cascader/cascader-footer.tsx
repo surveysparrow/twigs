@@ -26,7 +26,7 @@ export const CascaderFooter = ({
         padding: '$4 $6',
         paddingBottom: '0',
         width: '100%',
-        borderTop: '1px solid $colors$neutral100'
+        borderTop: '1px solid $colors$border.neutral.subtle'
       }}
       className={prefixClassName('cascader__footer')}
     >

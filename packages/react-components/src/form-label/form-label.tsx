@@ -1,6 +1,5 @@
 import * as LabelPrimitive from '@radix-ui/react-label';
 import { InfoIcon } from '@sparrowengg/twigs-react-icons';
-import { ComponentProps } from '@stitches/react';
 import React, {
   FunctionComponent,
   ReactElement,
@@ -8,6 +7,7 @@ import React, {
   forwardRef,
   isValidElement
 } from 'react';
+import { ComponentProps } from '../stitches';
 import { Flex } from '../flex';
 import { styled } from '../stitches.config';
 import { Text } from '../text';
@@ -23,7 +23,7 @@ export type FormLabelProps = React.HTMLAttributes<HTMLLabelElement> & {
 
 const StyledFormLabel = styled(LabelPrimitive.Root, {
   display: 'block',
-  color: '$neutral800',
+  color: '$text.default',
   fontWeight: '$4',
   userSelect: 'none',
   variants: {
@@ -47,12 +47,12 @@ const StyledFormLabelButton = styled('button', {
   backgroundColor: 'transparent',
   border: 'none',
   padding: 0,
-  color: '$primary500',
+  color: '$text.brand.default',
   fontWeight: '$5',
   cursor: 'pointer',
 
   '&:hover': {
-    color: '$primary700'
+    color: '$text.brand.strong'
   },
 
   variants: {
@@ -74,17 +74,17 @@ const StyledFormLabelButton = styled('button', {
 });
 
 const StyledText = styled(Text, {
-  color: '$negative600',
+  color: '$text.negative.default',
   paddingTop: '$1'
 });
 
 const IconContainer = styled('span', {
   svg: {
-    color: '$neutral800',
+    color: '$icon.muted',
     display: 'block',
 
     '& path:first-child': {
-      fill: 'rgba(0, 0, 0, 0.08)',
+      fill: '$bg.neutral.overlay.default',
       stroke: 'none'
     }
   },

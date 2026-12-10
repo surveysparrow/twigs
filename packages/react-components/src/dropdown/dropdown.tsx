@@ -20,7 +20,7 @@ const ChevronRightIcon = () => {
     >
       <path
         d="M1.33325 8.33332L4.66658 4.99999L1.33325 1.66666"
-        stroke="#6A6A6A"
+        stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -73,21 +73,21 @@ const slideLeftAndFade = keyframes({
 
 const itemStyles = {
   all: 'unset',
-  color: '$neutral900',
+  color: '$text.strong',
   display: 'flex',
   alignItems: 'center',
   position: 'relative',
   userSelect: 'none',
   '&[data-disabled]': {
-    background: '$white900',
+    background: '$bg.neutral.surface.default',
     opacity: '0.4',
-    color: '$neutral800',
+    color: '$text.default',
     pointerEvents: 'none'
   },
 
   '&[data-highlighted]': {
-    backgroundColorOpacity: ['$secondary500', 0.06],
-    color: '$neutral900'
+    backgroundColor: '$bg.support.overlay.subtle',
+    color: '$text.strong'
   }
 };
 
@@ -106,7 +106,7 @@ const smallItemStyles = {
 };
 
 const StyledArrow = styled(DropdownMenuPrimitive.Arrow, {
-  fill: 'white'
+  fill: '$bg.neutral.surface.default'
 });
 
 const StyledCheckboxItem = styled(DropdownMenuPrimitive.CheckboxItem, {
@@ -117,8 +117,8 @@ const StyledRadioItem = styled(DropdownMenuPrimitive.RadioItem, {
 });
 const StyledSubTrigger = styled(DropdownMenuPrimitive.SubTrigger, {
   '&[data-state="open"]': {
-    backgroundColor: '$neutral50',
-    color: '$neutral900'
+    backgroundColor: '$bg.support.overlay.subtle',
+    color: '$text.strong'
   },
   ...itemStyles
 });
@@ -127,7 +127,7 @@ const StyledSubTriggerIcon = styled(Flex, {
   alignItems: 'center',
   marginLeft: 'auto',
   paddingInlineStart: '$10',
-  color: 'CurrentColor',
+  color: '$icon.default',
   '[data-disabled] &': { color: 'CurrentColor' }
 });
 
@@ -152,13 +152,13 @@ const StyledLabel = styled(DropdownMenuPrimitive.Label, {
   fontSize: '$xs',
   fontWeight: '$7',
   lineHeight: '$xs',
-  color: '$accent700',
+  color: '$text.muted',
   textTransform: 'uppercase'
 });
 
 const StyledSeparator = styled(DropdownMenuPrimitive.Separator, {
   height: 1,
-  backgroundColor: '$neutral100',
+  backgroundColor: '$border.neutral.subtle',
   margin: '$2 0'
 });
 
@@ -172,11 +172,11 @@ const StyledItemIndicator = styled(DropdownMenuPrimitive.ItemIndicator, {
 
 const contentStyles = {
   minWidth: 234,
-  backgroundColor: 'white',
+  backgroundColor: '$bg.neutral.surface.default',
   padding: '$4 0',
   borderRadius: '$xl',
-  boxShadow: '0px 1px 1px 0px rgba(0, 0, 0, 0.06), 0px 2px 5px 0px rgba(0, 0, 0, 0.06), 0px 8px 12px 0px rgba(0, 0, 0, 0.06)',
-  border: '0.5px solid $colors$black300',
+  boxShadow: '0px 1px 1px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 8px 12px 0px $colors$shadow.subtle',
+  border: '0.5px solid $colors$border.neutral.default',
   '@media (prefers-reduced-motion: no-preference)': {
     animationDuration: '400ms',
     animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',

@@ -48,7 +48,7 @@ const DialogProvider = ({
   );
 };
 const StyledOverlay = styled(DialogPrimitive.Overlay, {
-  backgroundColor: '$black700',
+  backgroundColor: '$bg.scrim.default',
   position: 'fixed',
   inset: 0,
   zIndex: 999,
@@ -58,10 +58,10 @@ const StyledOverlay = styled(DialogPrimitive.Overlay, {
 });
 
 const StyledContent = styled(DialogPrimitive.Content, {
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$2xl',
   boxShadow:
-    'hsl(206 22% 7% / 35%) 0px 10px 38px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px',
+    '$colors$shadow.strong 0px 10px 38px -10px, $colors$shadow.default 0px 10px 20px -15px',
   position: 'fixed',
   top: '50%',
   left: '50%',
@@ -155,7 +155,7 @@ const DialogRoot = ({
 const StyledHeader = styled('header', {
   minHeight: '$18',
   padding: '$8 $12',
-  borderBottom: '$borderWidths$xs solid $colors$neutral200'
+  borderBottom: '$borderWidths$xs solid $colors$border.neutral.default'
 });
 
 type HeaderProps = {
@@ -195,7 +195,7 @@ const StyledTitle = styled(DialogPrimitive.Title, {
   margin: 0,
   fontWeight: '$7',
   fontSize: '$lg',
-  color: '$neutral900',
+  color: '$text.strong',
   variants: {
     size: {
       md: {
@@ -215,7 +215,7 @@ const StyledTitle = styled(DialogPrimitive.Title, {
 
 const StyledDescription = styled(DialogPrimitive.Description, {
   margin: 0,
-  color: '$neutral700',
+  color: '$text.muted',
   fontSize: '$xs',
   lineHeight: '$xxs'
 });

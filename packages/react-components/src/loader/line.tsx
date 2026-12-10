@@ -1,5 +1,5 @@
 import React, { FunctionComponent } from 'react';
-import { CSS, VariantProps } from '@stitches/react';
+import { CSS, VariantProps } from '../stitches';
 import { styled, keyframes, config } from '../stitches.config';
 import { Box } from '../box';
 import { prefixClassName } from '../utils';
@@ -15,14 +15,14 @@ const loaderMove = keyframes({
 
 const StyledContainer = styled(Box, {
   width: '$6',
-  backgroundColor: '$white600',
+  backgroundColorOpacity: ['$icon.on-color', 0.5],
   borderRadius: '100px',
   position: 'relative',
   overflow: 'hidden',
   '& div': {
     width: '10px',
     height: '100%',
-    backgroundColor: '$white900',
+    backgroundColor: '$icon.on-color',
     borderRadius: '100px',
     position: 'absolute',
     animation: `${loaderMove} 1.5s infinite cubic-bezier(0.51, 0, 0, 1)`,
@@ -45,31 +45,31 @@ const StyledContainer = styled(Box, {
     },
     color: {
       primary: {
-        backgroundColorOpacity: ['$primary800', 0.25],
+        backgroundColorOpacity: ['$icon.brand.strong', 0.25],
 
         [`.${prefixClassName('line-loader__dot')}`]: {
-          backgroundColor: '$primary800'
+          backgroundColor: '$icon.brand.strong'
         }
       },
       secondary: {
-        backgroundColorOpacity: ['$secondary700', 0.4],
+        backgroundColorOpacity: ['$icon.support.emphasis', 0.4],
 
         [`.${prefixClassName('line-loader__dot')}`]: {
-          backgroundColor: '$secondary700'
+          backgroundColor: '$icon.support.emphasis'
         }
       },
       bright: {
-        backgroundColorOpacity: ['$white900', 0.5],
+        backgroundColorOpacity: ['$icon.on-color', 0.5],
 
         [`.${prefixClassName('line-loader__dot')}`]: {
-          backgroundColor: '$white900'
+          backgroundColor: '$icon.on-color'
         }
       },
       negative: {
-        backgroundColorOpacity: ['$negative500', 0.4],
+        backgroundColorOpacity: ['$icon.negative.default', 0.4],
 
         [`.${prefixClassName('line-loader__dot')}`]: {
-          backgroundColor: '$negative700'
+          backgroundColor: '$icon.negative.default'
         }
       }
     }

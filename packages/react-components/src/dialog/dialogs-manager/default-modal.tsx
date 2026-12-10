@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import { CloseIcon } from '@sparrowengg/twigs-react-icons';
 import { config } from '@src/stitches.config';
-import { CSS } from '@stitches/react';
+import { CSS } from '../../stitches';
 import {
   Dialog,
   DialogBody,

@@ -7,6 +7,7 @@ import React, {
   useMemo
 } from 'react';
 import ReactSelect, {
+  ActionMeta,
   GroupBase,
   components as ReactSelectComponents,
   SelectInstance
@@ -26,27 +27,32 @@ const selectStyles = {
     cursor: 'not-allowed'
   },
   '& .twigs-select__control': {
-    backgroundColorOpacity: ['$secondary500', 0.06],
+    backgroundColor: '$bg.support.overlay.subtle',
     borderColor: 'transparent',
+    transition: 'all 100ms, outline 0s, outline-offset 0s',
     '&:hover': {
-      borderColor: '$neutral200',
-      background: '$white900'
+      borderColor: '$border.neutral.default',
+      background: '$bg.neutral.surface.default'
     },
     '&.twigs-select__control--is-focused': {
-      background: '$white900',
-      borderColor: '$neutral200',
-      $$shadowColor: '$colors$primary200',
-      boxShadow:
-        'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+      background: '$bg.neutral.surface.default',
+      borderColor: '$border.neutral.emphasis',
+      boxShadow: 'none',
+      // react-select removes the outline of the control with !important
+      outlineWidth: '2px !important',
+      outlineStyle: 'solid !important',
+      outlineColor: '$border.control.focus !important',
+      outlineOffset: '2px'
     },
     '&.twigs-select__control--is-disabled': {
-      backgroundColorOpacity: ['$neutral500', 0.06],
+      backgroundColor: '$bg.support.overlay.subtle',
+      borderColor: '$border.neutral.default',
       opacity: 0.6
     },
     '&--menu-is-open': {
       '.twigs-select__value-container--has-value': {
         '.twigs-select__single-value': {
-          color: '$neutral600'
+          color: '$text.subtle'
         }
       }
     }
@@ -56,14 +62,14 @@ const selectStyles = {
     fontWeight: '$4'
   },
   '& .twigs-select__placeholder': {
-    color: '$neutral600'
+    color: '$text.subtle'
   },
   '& .twigs-select__indicators': {
     height: '100%'
   },
   '& .twigs-select__value-container': {
     height: '100%',
-    color: '$neutral900',
+    color: '$text.strong',
     paddingLeft: '$0',
     paddingRight: '$0'
   },
@@ -80,7 +86,7 @@ const selectStyles = {
   },
   '& .twigs-select__indicator': {
     padding: '0',
-    color: '$neutral600',
+    color: '$icon.subtle',
 
     '&.twigs-select__clear-indicator': {
       padding: '0 $4'
@@ -91,48 +97,65 @@ const selectStyles = {
     }
   },
   '& .twigs-select__input-container': {
+    color: '$text.strong',
     boxShadow: 'none',
     lineHeight: '$sm'
   },
   '& .twigs-select__menu': {
     overflow: 'hidden',
     margin: '$3 0',
-    boxShadow: '0px 1px 1px 0px rgba(0, 0, 0, 0.06), 0px 2px 5px 0px rgba(0, 0, 0, 0.06), 0px 8px 12px 0px rgba(0, 0, 0, 0.06)',
-    border: '0.5px solid $colors$black300'
+    background: '$bg.neutral.surface.default',
+    boxShadow: '0px 1px 1px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 8px 12px 0px $colors$shadow.subtle',
+    border: '0.5px solid $colors$border.neutral.default'
   },
   '& .twigs-select__single-value': {
-    color: '$neutral900',
+    color: '$text.strong',
     lineHeight: '$sm'
   },
   '& .twigs-select__multi-value': {
-    marginTop: 0
+    marginTop: 0,
+    backgroundColor: '$bg.support.overlay.default'
   },
   '& .twigs-select__multi-value__label': {
-    fontSize: '100%'
+    fontSize: '100%',
+    color: '$text.strong'
+  },
+  '& .twigs-select__multi-value__remove': {
+    color: '$icon.subtle',
+    '&:hover': {
+      color: '$icon.default',
+      backgroundColor: '$bg.support.overlay.emphasis'
+    }
+  },
+  '& .twigs-select__group-heading, & .twigs-select__menu-notice': {
+    color: '$text.subtle'
+  },
+  '& .twigs-select__indicator-separator': {
+    backgroundColor: '$border.neutral.default'
   },
   '& .twigs-select__option': {
     fontSize: '$sm',
     lineHeight: '$sm',
     fontWeight: '$4',
     padding: '$4 $6',
-    color: '$neutral900',
+    color: '$text.strong',
     '&.twigs-select__option--is-focused': {
-      backgroundColorOpacity: ['$secondary500', 0.06]
+      backgroundColor: '$bg.support.overlay.subtle'
     },
     '&.twigs-select__option--is-selected': {
-      color: '$neutral900',
-      backgroundColorOpacity: ['$primary200', 0.08],
+      color: '$text.strong',
+      backgroundColor: '$bg.brand.overlay.default',
       '&.twigs-select__option--is-disabled': {
-        opacity: 1,
+        opacity: 0.5,
         cursor: 'not-allowed',
-        color: '$white900',
-        background: '$black800'
+        color: '$text.strong',
+        backgroundColor: '$bg.brand.overlay.default'
       }
     },
     '&.twigs-select__option--is-disabled': {
       opacity: 0.5,
       cursor: 'not-allowed',
-      color: '$neutral800',
+      color: '$text.default',
       background: 'none'
     }
   },
@@ -143,7 +166,7 @@ const selectStyles = {
   },
   '& .twigs-select__clear-indicator': {
     '&:hover': {
-      color: '$neutral800'
+      color: '$icon.default'
     }
   },
   variants: {
@@ -230,14 +253,14 @@ const selectStyles = {
     variant: {
       default: {
         '& .twigs-select__control': {
-          background: '$white900',
+          background: '$bg.neutral.surface.default',
           borderWidth: '$xs',
           borderStyle: 'solid',
-          borderColor: '$black300',
+          borderColor: '$border.neutral.default',
           '&:hover, &:focus, &:active': {
             borderWidth: '$xs',
             borderStyle: 'solid',
-            borderColor: '$neutral400'
+            borderColor: '$border.neutral.emphasis'
           }
         }
       },
@@ -246,12 +269,12 @@ const selectStyles = {
 
         '& .twigs-select__control': {
           '&--is-disabled': {
-            border: '1px solid $neutral200'
+            border: '1px solid $border.neutral.default'
           },
           '&:hover, &:focus, &:active': {
             borderWidth: '$xs',
             borderStyle: 'solid',
-            borderColor: '$neutral400'
+            borderColor: '$border.neutral.emphasis'
           }
         }
       }
@@ -297,11 +320,18 @@ const DropdownIndicator = (props, dropdownIndicatorIcon) => {
   );
 };
 
+// styled() drops react-select's option type, so onChange would only take `unknown`
+type SelectOnChange = {
+  // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-explicit-any
+  onChange?: (newValue: any, actionMeta: ActionMeta<any>) => void;
+};
+
 export type SelectProps = SelectBaseProps &
-  ComponentProps<typeof StyledSelect> &
-  ComponentProps<typeof StyledAsyncSelect> &
-  ComponentProps<typeof StyledCreatableSelect> &
-  ComponentProps<typeof StyledCreatableAsyncSelect>;
+  SelectOnChange &
+  Omit<ComponentProps<typeof StyledSelect>, 'onChange'> &
+  Omit<ComponentProps<typeof StyledAsyncSelect>, 'onChange'> &
+  Omit<ComponentProps<typeof StyledCreatableSelect>, 'onChange'> &
+  Omit<ComponentProps<typeof StyledCreatableAsyncSelect>, 'onChange'>;
 
 export const Select = React.forwardRef<
   SelectInstance<unknown, boolean, GroupBase<unknown>>,

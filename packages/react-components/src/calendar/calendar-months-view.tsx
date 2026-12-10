@@ -179,7 +179,7 @@ export const CalendarMonthsView = ({
       <CalendarHeader
         calendarSize={calendarContext.size}
         css={{
-          borderBottom: '1px solid $neutral100',
+          borderBottom: '1px solid $border.neutral.default',
           justifyContent: 'center'
         }}
         className={prefixClassName('calendar__months-view-header')}
@@ -188,7 +188,7 @@ export const CalendarMonthsView = ({
           size={CALENDAR_SIZE_TO_FONT_SIZE[calendarContext.size]}
           weight="bold"
           css={{
-            color: '$neutral800',
+            color: '$text.default',
             padding: '0 $6'
           }}
         >
@@ -213,7 +213,7 @@ export const CalendarMonthsView = ({
               height:
                 CALENDAR_SIZE_TO_YEAR_MONTH_BTN_HEIGHT[calendarContext.size],
               ...(dateValue?.month === month.date.month && {
-                color: '$secondary600'
+                color: '$text.support.strong'
               })
             }}
             onKeyDown={(e) => handleKeyDown(e, i)}

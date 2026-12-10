@@ -10,8 +10,8 @@ const Template = (args) => (
   <Box
     {...args}
     css={{
-      backgroundColor: 'gray',
-      color: 'white',
+      backgroundColor: '$bg.neutral.surface.strong',
+      color: '$text.inverse',
       height: '200px',
       width: '300px',
       p: 8

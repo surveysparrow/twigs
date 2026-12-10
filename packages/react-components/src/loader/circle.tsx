@@ -1,5 +1,5 @@
 import React, { FunctionComponent } from 'react';
-import { CSS, VariantProps } from '@stitches/react';
+import { CSS, VariantProps } from '../stitches';
 import { styled, keyframes, config } from '../stitches.config';
 import { Box } from '../box';
 import { prefixClassName } from '../utils';
@@ -19,12 +19,13 @@ const StyledContainer = styled(Box, {
   overflow: 'hidden',
 
   [`.${prefixClassName('circle-loader__ring')}`]: {
-    stroke: 'rgba(255, 255, 255, 0.15)',
+    stroke: '$icon.on-color',
+    strokeOpacity: 0.15,
     fill: 'none'
   },
 
   [`.${prefixClassName('circle-loader__dot')}`]: {
-    stroke: '#fff',
+    stroke: '$icon.on-color',
     fill: 'none',
     transformOrigin: '50% 50%',
     animation: `${loaderSpin} 0.8s infinite linear`
@@ -70,50 +71,50 @@ const StyledContainer = styled(Box, {
     color: {
       primary: {
         [`.${prefixClassName('circle-loader__ring')}`]: {
-          stroke: '$primary800',
+          stroke: '$icon.brand.strong',
           strokeOpacity: 0.25
         },
 
         [`.${prefixClassName('circle-loader__dot')}`]: {
-          stroke: '$primary800'
+          stroke: '$icon.brand.strong'
         }
       },
       secondary: {
         [`.${prefixClassName('circle-loader__ring')}`]: {
-          stroke: '$secondary700',
+          stroke: '$icon.support.emphasis',
           strokeOpacity: 0.4
         },
 
         [`.${prefixClassName('circle-loader__dot')}`]: {
-          stroke: '$secondary700'
+          stroke: '$icon.support.emphasis'
         }
       },
       bright: {
         [`.${prefixClassName('circle-loader__ring')}`]: {
-          stroke: '$white900',
+          stroke: '$icon.on-color',
           strokeOpacity: 0.5
         },
 
         [`.${prefixClassName('circle-loader__dot')}`]: {
-          stroke: '$white900'
+          stroke: '$icon.on-color'
         }
       },
       negative: {
         [`.${prefixClassName('circle-loader__ring')}`]: {
-          stroke: '$negative500',
+          stroke: '$icon.negative.default',
           strokeOpacity: 0.4
         },
         [`.${prefixClassName('circle-loader__dot')}`]: {
-          stroke: '$negative700'
+          stroke: '$icon.negative.default'
         }
       },
       accent: {
         [`.${prefixClassName('circle-loader__ring')}`]: {
-          stroke: '$accent500',
+          stroke: '$icon.accent.default',
           strokeOpacity: 0.2
         },
         [`.${prefixClassName('circle-loader__dot')}`]: {
-          stroke: '$accent500'
+          stroke: '$icon.accent.default'
         }
       }
     }

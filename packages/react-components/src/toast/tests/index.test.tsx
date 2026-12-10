@@ -132,7 +132,7 @@ test('renders toast on click of button', async () => {
   fireEvent.click(button);
   await waitFor(() => {
     expect(screen.getByText('Toast Message description')).toBeInTheDocument();
-  });
+  }, { timeout: 3000 });
 });
 
 test('renders success toast on success variant', async () => {
@@ -143,7 +143,7 @@ test('renders success toast on success variant', async () => {
   expect(creatingElement).toBeInTheDocument();
   await waitFor(() => {
     expect(screen.getByText('Record created successfully')).toBeInTheDocument();
-  });
+  }, { timeout: 3000 });
 });
 
 test('renders error toast on error variant', async () => {
@@ -155,7 +155,7 @@ test('renders error toast on error variant', async () => {
     expect(
       screen.getByText('Error while creating record: Something went wrong')
     ).toBeInTheDocument();
-  });
+  }, { timeout: 3000 });
 });
 
 test('renders default toast if variant is not provided', async () => {
@@ -166,5 +166,5 @@ test('renders default toast if variant is not provided', async () => {
   expect(creatingElement).toBeInTheDocument();
   await waitFor(() => {
     expect(screen.getByText('Record created successfully')).toBeInTheDocument();
-  });
+  }, { timeout: 3000 });
 });

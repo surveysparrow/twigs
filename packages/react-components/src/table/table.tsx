@@ -9,12 +9,12 @@ export const Tbody = styled('tbody', {});
 
 export const Tr = styled('tr', {
   '&:hover': {
-    backgroundColorOpacity: ['$secondary500', 0.04]
+    backgroundColor: '$bg.support.overlay.subtle'
   },
   variants: {
     active: {
       true: {
-        backgroundColorOpacity: ['$primary500', 0.06]
+        backgroundColor: '$bg.brand.overlay.subtle'
       }
     }
   }
@@ -22,7 +22,7 @@ export const Tr = styled('tr', {
 
 export const Thead = styled('thead', {
   padding: '$6',
-  background: '$white900',
+  background: '$bg.neutral.surface.default',
 
   [`& ${Tr}`]: {
     '&:hover': {
@@ -44,14 +44,14 @@ export const StyledTh = styled('th', {
   variants: {
     border: {
       horizontal: {
-        borderBottom: '$borderWidths$xs solid $colors$neutral200'
+        borderBottom: '$borderWidths$xs solid $colors$border.neutral.default'
       },
       vertical: {
-        borderRight: '$borderWidths$xs solid $colors$neutral100'
+        borderRight: '$borderWidths$xs solid $colors$border.neutral.subtle'
       },
       both: {
-        borderBottom: '$borderWidths$xs solid $colors$neutral200',
-        borderRight: '$borderWidths$xs solid $colors$neutral100'
+        borderBottom: '$borderWidths$xs solid $colors$border.neutral.default',
+        borderRight: '$borderWidths$xs solid $colors$border.neutral.subtle'
       }
     }
   },
@@ -64,7 +64,7 @@ export const StyledTd = styled('td', {
   padding: '$6',
   margin: '0',
   fontWeight: '$4',
-  color: '$neutral800',
+  color: '$text.default',
   fontSize: '$sm',
   verticalAlign: 'middle',
   cursor: 'pointer',
@@ -74,14 +74,14 @@ export const StyledTd = styled('td', {
   variants: {
     border: {
       horizontal: {
-        borderBottom: '$borderWidths$xs solid $colors$neutral100'
+        borderBottom: '$borderWidths$xs solid $colors$border.neutral.subtle'
       },
       vertical: {
-        borderRight: '$borderWidths$xs solid $colors$neutral100'
+        borderRight: '$borderWidths$xs solid $colors$border.neutral.subtle'
       },
       both: {
-        borderBottom: '$borderWidths$xs solid $colors$neutral100',
-        borderRight: '$borderWidths$xs solid $colors$neutral100'
+        borderBottom: '$borderWidths$xs solid $colors$border.neutral.subtle',
+        borderRight: '$borderWidths$xs solid $colors$border.neutral.subtle'
       }
     }
   },

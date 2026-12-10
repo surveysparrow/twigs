@@ -52,7 +52,7 @@ const App = () => {
             <Box
               css={{
                 height: '$1',
-                backgroundColor: '$accent500',
+                backgroundColor: '$bg.accent.strong',
                 width: '$10'
               }}
             />
@@ -62,7 +62,7 @@ const App = () => {
               gap={6}
               alignItems="center"
               css={{
-                backgroundColor: '$highlight100',
+                backgroundColor: '$bg.attention.subtle',
                 padding: '$4'
               }}
             >

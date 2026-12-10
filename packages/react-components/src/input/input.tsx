@@ -13,34 +13,34 @@ const CLASSNAMES = {
 
 const StyledInput = styled('input', {
   width: '100%',
-  color: '$neutral900',
+  color: '$text.strong',
   borderWidth: '$xs',
   borderStyle: 'solid',
   borderColor: 'transparent',
-  transition: 'all $transitions$2',
+  transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   '&::placeholder': {
-    color: '$neutral500'
+    color: '$text.subtle'
   },
   '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
-    background: '$white900',
+    background: '$bg.neutral.surface.default',
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColor: '$neutral400'
+    borderColor: '$border.neutral.emphasis'
   },
   '&:focus, &:active:not(:disabled)': {
-    $$shadowColor: '$colors$primary200',
-    outline: 'none',
-    background: '$white900',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px',
+    background: '$bg.neutral.surface.default'
   },
   '&:disabled': {
-    color: '$neutral700',
-    backgroundColorOpacity: ['$secondary500', 0.06],
+    color: '$text.strong',
+    backgroundColor: '$bg.support.overlay.subtle',
     cursor: 'not-allowed',
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColor: '$neutral200',
+    borderColor: '$border.neutral.default',
     opacity: 0.6,
 
     '&:hover': {
@@ -50,11 +50,12 @@ const StyledInput = styled('input', {
   '&.focused-state': {
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColorOpacity: ['$secondary500', 0.4],
-    $$shadowColor: '$colors$primary300',
-    background: '$white900',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    borderColor: '$border.neutral.emphasis',
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px',
+    background: '$bg.neutral.surface.default'
   },
   variants: {
     size: {
@@ -117,18 +118,18 @@ const StyledInput = styled('input', {
     },
     variant: {
       default: {
-        background: '$white900',
+        background: '$bg.neutral.surface.default',
         borderWidth: '$xs',
         borderStyle: 'solid',
-        borderColorOpacity: ['$black900', 0.15],
+        borderColor: '$border.neutral.default',
         '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
           borderWidth: '$xs',
           borderStyle: 'solid',
-          borderColor: '$neutral400'
+          borderColor: '$border.neutral.emphasis'
         }
       },
       filled: {
-        backgroundColorOpacity: ['$secondary500', 0.06]
+        backgroundColor: '$bg.support.overlay.subtle'
       }
     }
   },
@@ -160,14 +161,12 @@ export interface InputBaseProps {
   leftElement?: ReactElement;
   errorBorder?: boolean;
   // eslint-disable-next-line no-unused-vars
-  onChange?: (
-    e: React.ChangeEvent<HTMLInputElement> | React.FormEvent<HTMLInputElement>
-  ) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export type InputProps = InputBaseProps &
-  ComponentProps<typeof StyledInput> &
-  React.HTMLAttributes<HTMLInputElement> & {
+  Omit<ComponentProps<typeof StyledInput>, 'onChange'> &
+  Omit<React.HTMLAttributes<HTMLInputElement>, 'onChange'> & {
     as?: React.ElementType;
   };
 
@@ -175,7 +174,7 @@ const IconContainer = styled(Box, {
   position: 'absolute',
   top: '50%',
   transform: 'translateY(-50%)',
-  color: '$neutral800',
+  color: '$icon.subtle',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -299,16 +298,13 @@ const AddonContainer = styled(Box, {
 });
 
 export const errorBorderStyles = {
-  boxShadow: '$colors$negative500 0px 1px 0px 0px',
+  boxShadow: '$colors$border.negative.strong 0px 1px 0px 0px',
   borderBottomWidth: '0',
   '&:not(:disabled):hover': {
     borderBottomWidth: '0'
   },
   '&:focus,&:active': {
-    $$shadowColor: '$colors$primary200',
-    borderBottom: '0',
-    boxShadow:
-      '$colors$negative500 0px 1px 0px 0px,rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    borderBottom: '0'
   }
 };
 

@@ -12,19 +12,19 @@ export const FieldButton = styled('button', {
   padding: '$2',
 
   '&:hover': {
-    backgroundColor: '$secondary100'
+    backgroundColor: '$bg.support.overlay.subtle'
   },
   '&:focus-visible': {
-    outline: '2px solid $primary600',
+    outline: '2px solid $border.control.focus',
     outlineOffset: '-2px'
   },
   variants: {
     color: {
       selected: {
-        backgroundColor: '$primary100',
+        backgroundColor: '$bg.brand.overlay.default',
 
         '&:hover': {
-          backgroundColor: '$primary200'
+          backgroundColor: '$bg.brand.overlay.emphasis'
         }
       },
       default: {}
@@ -85,7 +85,7 @@ export const FooterContainer = styled(Flex, {
   alignItems: 'center',
   justifyContent: 'space-between',
   borderTop: '1px solid',
-  borderColor: '$neutral200',
+  borderColor: '$border.neutral.default',
 
   variants: {
     calendarSize: {

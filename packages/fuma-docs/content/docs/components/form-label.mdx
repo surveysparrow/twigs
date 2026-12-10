@@ -4,7 +4,7 @@ description: A component for providing accessible labels for form controls with 
 ---
 
 <ExternalLinks 
-  source="https://github.com/surveysparrow/twigs/tree/master/packages/react-components/src/form-label"
+  source="https://github.com/surveysparrow-oss/twigs/tree/master/packages/react-components/src/form-label"
   storybook="form-form-label"
 />
 
@@ -20,8 +20,8 @@ import { FormLabel } from "@sparrowengg/twigs-react";
 const FormLabelExample = () => {
   return (
     <Box css={{ display: "flex", flexDirection: "column", gap: "$4" }}>
+      <FormLabel size="xs">Extra Small Label</FormLabel>
       <FormLabel size="sm">Small Label</FormLabel>
-      <FormLabel size="md">Medium Label</FormLabel>
       <FormLabel requiredIndicator={true}>Required Field</FormLabel>
       <FormLabel info="This is helpful information">Label with Info</FormLabel>
       <FormLabel rightAddon={<Box css={{ color: "$neutral500" }}>Optional</Box>}>

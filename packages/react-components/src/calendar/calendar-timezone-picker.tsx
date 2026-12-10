@@ -173,7 +173,8 @@ export const CalendarTimezonePicker = ({
         css={{
           width: '405px',
           padding: 0,
-          border: '1px solid $neutral300'
+          border: '1px solid $border.neutral.default',
+          backgroundColor: '$bg.neutral.surface.default'
         }}
       >
         <Box
@@ -199,7 +200,7 @@ export const CalendarTimezonePicker = ({
             gap="$2"
             css={{
               padding: '$3 $6',
-              backgroundColor: '$primary100',
+              backgroundColor: '$bg.brand.overlay.default',
               marginBottom: '$4'
             }}
           >
@@ -213,7 +214,7 @@ export const CalendarTimezonePicker = ({
             <Text
               size="xs"
               css={{
-                color: '$neutral700',
+                color: '$text.muted',
                 lineHeight: '$xxs'
               }}
             >
@@ -269,5 +270,5 @@ const StyledList = styled('ul', {
   maxHeight: '305px',
   overflow: 'auto',
   padding: '$4 0',
-  borderTop: 'var(--twigs-borderWidths-xs) solid $neutral100'
+  borderTop: 'var(--twigs-borderWidths-xs) solid $border.neutral.subtle'
 });

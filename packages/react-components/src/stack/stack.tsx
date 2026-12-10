@@ -7,7 +7,7 @@ import React, {
   isValidElement,
   useMemo
 } from 'react';
-import type * as Stitches from '@stitches/react';
+import type * as Stitches from '../stitches';
 import { styled, config } from '../stitches.config';
 import { Box } from '../box';
 import { getSeparatorStyles } from './get-separator-style';

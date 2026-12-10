@@ -5,7 +5,7 @@ import {
   InfoFillIcon, CloseIcon
 } from '@sparrowengg/twigs-react-icons';
 import { CircleLoader } from '../loader/circle';
-import { styled, keyframes, hexToRgba } from '../stitches.config';
+import { styled, keyframes } from '../stitches.config';
 import { Flex } from '../flex';
 import { Box } from '../box';
 import { Tooltip, TooltipProvider } from '../tooltip';
@@ -241,102 +241,101 @@ const StyledTitle = styled(ToastPrimitive.Title, {
 const StyledDescription = styled(ToastPrimitive.Description, {
   gridArea: 'description',
   margin: 0,
-  color: '$white900',
+  color: '$text.on-color',
   fontSize: '$sm'
 });
-// eslint-disable-next-line max-len
-const defaultBoxShadow = `0px 56px 70px 30px ${hexToRgba('$white900', 0.4)}, 0px 10px 20px 0px ${hexToRgba('$accent500', 0.15)}, 0px 2px 5px 0px ${hexToRgba('$accent500', 0.06)}, 0px 1px 1px 0px ${hexToRgba('$accent500', 0.06)}`;
+const toastShadow = '0px 10px 20px 0px $colors$shadow.strong';
 
-// eslint-disable-next-line max-len
-const successBoxShadow = `0px 56px 70px 30px ${hexToRgba('$white900', 0.4)}, 0px 10px 20px 0px ${hexToRgba('$accent700', 0.15)}, 0px 2px 5px 0px ${hexToRgba('$accent700', 0.06)}, 0px 1px 1px 0px ${hexToRgba('$accent700', 0.06)}`;
-
-// eslint-disable-next-line max-len
-const errorBoxShadow = `0px 56px 70px 30px ${hexToRgba('$white900', 0.4)}, 0px 10px 20px 0px ${hexToRgba('$negative700', 0.15)}, 0px 2px 5px 0px ${hexToRgba('$negative700', 0.06)}, 0px 1px 1px 0px ${hexToRgba('$negative700', 0.06)}`;
-
-// eslint-disable-next-line max-len
-const warningBoxShadow = `0px 56px 70px 30px ${hexToRgba('$white900', 0.4)}, 0px 10px 20px 0px ${hexToRgba('$warning700', 0.15)}, 0px 2px 5px 0px ${hexToRgba('$warning700', 0.06)}, 0px 1px 1px 0px ${hexToRgba('$warning700', 0.06)}`;
+const overSurface = (token: string) => `linear-gradient($colors$${token}, $colors$${token}), $colors$bg.neutral.surface.default`;
 
 const StyledToast = styled(ToastPrimitive.Root, {
-  backgroundColor: '$neutral900',
+  backgroundColor: '$bg.neutral.surface.strong',
   borderRadius: '$xl',
   display: 'flex',
   borderWidth: '.5px',
   borderStyle: 'solid',
-  borderColorOpacity: ['$secondary500', 0.4],
+  borderColor: '$border.support.default',
   padding: '$7 $8',
   overflow: 'hidden',
   '&:focus, &:active': {
     outline: 'none'
   },
   '&:focus-visible': {
-    $$shadowColor: '$colors$primary300',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px'
   },
   variants: {
     variant: {
       default: {
-        background: '$accent50',
-        boxShadow: defaultBoxShadow,
+        background: overSurface('bg.accent.subtle'),
+        boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
-          color: '$accent500'
+          color: '$icon.accent.default'
         },
         [`& ${StyledTitle}`]: {
-          color: '$black900'
+          color: '$text.strong'
         },
         [`& ${StyledDescription}`]: {
-          color: '$black800'
+          color: '$text.default'
         }
       },
       success: {
-        background: '$accent500',
-        boxShadow: successBoxShadow,
+        background: '$bg.accent.strong',
+        boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
-          color: '$accent100'
+          color: '$icon.on-color'
         },
         [`& ${StyledTitle}`]: {
-          color: '$white900'
+          color: '$text.on-color'
         },
         [`& ${StyledDescription}`]: {
-          color: '$white800'
+          color: '$text.on-color'
         }
       },
       error: {
-        background: '$negative600',
-        boxShadow: errorBoxShadow,
+        background: '$bg.negative.strong',
+        boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
-          color: '$white900'
+          color: '$icon.on-color'
         },
         [`& ${StyledTitle}`]: {
-          color: '$white900'
+          color: '$text.on-color'
         },
         [`& ${StyledDescription}`]: {
-          color: '$white800'
+          color: '$text.on-color'
         }
       },
       warning: {
-        background: '$warning200',
-        boxShadow: warningBoxShadow,
-
+        background: overSurface('bg.attention.subtle'),
+        boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
-          color: '$black700'
+          color: '$icon.attention.default'
+        },
+        // Temporary override: InfoFillIcon paints its "i" in a fixed amber in the icons package,
+        // which cannot be read on the light circle of dark mode. Remove this rule once the icon cuts the "i" out
+        // of the circle, as AlertFillIcon and TickCircleFillIcon already do.
+        [`& ${StyledIcon} svg path[stroke], & ${StyledIcon} svg circle`]: {
+          stroke: '$icon.inverse',
+          fill: '$icon.inverse'
         },
         [`& ${StyledTitle}`]: {
-          color: '$black900'
+          color: '$text.attention.default'
         },
         [`& ${StyledDescription}`]: {
-          color: '$black800'
+          color: '$text.attention.default'
         }
       },
       loading: {
-        backgroundColorOpacity: ['$accent500', 0.04],
-        borderColorOpacity: ['$accent500', 0.2],
+        background: overSurface('bg.accent.subtle'),
+        borderColor: '$border.accent.default',
         borderRadius: '$xl',
         [`& ${StyledTitle}`]: {
-          color: '$neutral900'
+          color: '$text.strong'
         },
         [`& ${StyledDescription}`]: {
-          color: '$black800'
+          color: '$text.default'
         }
       }
     }
@@ -486,45 +485,46 @@ const StyledClose = styled(ToastPrimitive.Close, {
     outline: 'none'
   },
   '&:focus-visible': {
-    $$shadowColor: '$colors$primary300',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.control.focus',
+    outlineOffset: '2px'
   },
   variants: {
     variant: {
       default: {
-        color: '$secondary500',
-        backgroundColorOpacity: ['$secondary500', 0.08],
+        color: '$text.support.default',
+        backgroundColor: '$bg.support.overlay.default',
         '&:hover': {
-          backgroundColorOpacity: ['$secondary500', 0.15]
+          backgroundColor: '$bg.support.overlay.emphasis'
         }
       },
       success: {
-        color: '$white900',
-        backgroundColorOpacity: ['$white200', 0.1],
+        color: '$icon.on-color',
+        backgroundColor: '$bg.inverse.overlay.subtle',
         '&:hover': {
-          backgroundColorOpacity: ['$white200', 0.15]
+          backgroundColor: '$bg.inverse.overlay.default'
         }
       },
       error: {
-        color: '$white900',
-        backgroundColorOpacity: ['$white200', 0.1],
+        color: '$icon.on-color',
+        backgroundColor: '$bg.inverse.overlay.subtle',
         '&:hover': {
-          backgroundColorOpacity: ['$white200', 0.15]
+          backgroundColor: '$bg.inverse.overlay.default'
         }
       },
       warning: {
-        color: '$secondary600',
-        backgroundColorOpacity: ['$secondary500', 0.08],
+        color: '$icon.attention.default',
+        backgroundColor: '$bg.support.overlay.default',
         '&:hover': {
-          backgroundColorOpacity: ['$secondary500', 0.15]
+          backgroundColor: '$bg.support.overlay.emphasis'
         }
       },
       loading: {
-        color: '$secondary500',
-        backgroundColorOpacity: ['$secondary500', 0.08],
+        color: '$text.support.default',
+        backgroundColor: '$bg.support.overlay.default',
         '&:hover': {
-          backgroundColorOpacity: ['$secondary500', 0.15]
+          backgroundColor: '$bg.support.overlay.emphasis'
         }
       }
     }

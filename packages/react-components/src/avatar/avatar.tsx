@@ -30,8 +30,8 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
   overflow: 'hidden',
   userSelect: 'none',
   position: 'relative',
-  backgroundColor: '$neutral100',
-  color: '$neutral600',
+  backgroundColor: '$bg.neutral.surface.muted',
+  color: '$text.subtle',
   variants: {
     size: {
       '5xl': {
@@ -124,8 +124,8 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
     },
     isAnonymous: {
       true: {
-        border: '$borderWidths$sm dashed $colors$neutral500',
-        background: '$neutral50'
+        border: '$borderWidths$sm dashed $colors$border.neutral.strong',
+        background: '$bg.neutral.surface.subtle'
       }
     },
     rounded: {

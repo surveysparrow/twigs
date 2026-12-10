@@ -5,6 +5,7 @@ import {
 } from '@sparrowengg/twigs-react-icons';
 import { Input } from '../input';
 import { IconButton } from '../../button';
+import { tokenVar } from '../../stitches.config';
 
 export default {
   component: Input,
@@ -47,7 +48,7 @@ const TemplateWithRightElement = (args) => (
         color="default"
         variant="ghost"
         size="lg"
-        icon={<TickCircleFillIcon color="green" />}
+        icon={<TickCircleFillIcon color={tokenVar('icon.positive.default')} />}
         css={{
           right: 10
         }}

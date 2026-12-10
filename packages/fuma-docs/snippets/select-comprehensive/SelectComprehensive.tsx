@@ -43,7 +43,7 @@ export default function SelectComprehensive() {
   const [asyncValue, setAsyncValue] = useState(null);
 
   const loadAsyncOptions = (inputValue: string) => {
-    return new Promise((resolve) => {
+    return new Promise<typeof basicOptions>((resolve) => {
       setTimeout(() => {
         const filtered = basicOptions.filter(option =>
           option.label.toLowerCase().includes(inputValue.toLowerCase())

@@ -24,8 +24,8 @@ const slideLeftAndFade = keyframes({
 
 const StyledContent = styled(TooltipPrimitive.Content, {
   lineHeight: '$sm',
-  color: '$white900',
-  backgroundColor: '$neutral900',
+  color: '$text.inverse',
+  backgroundColor: '$bg.neutral.surface.strong',
   userSelect: 'none',
   opacity: 1,
   maxWidth: '250px',
@@ -156,7 +156,7 @@ const StyledContent = styled(TooltipPrimitive.Content, {
 });
 
 const StyledArrow = styled(TooltipPrimitive.Arrow, {
-  fill: '$neutral900',
+  fill: '$bg.neutral.surface.strong',
   variants: {
     size: {
       sm: {

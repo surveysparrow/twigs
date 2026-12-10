@@ -13,12 +13,12 @@ import { useCascaderValue } from './use-value';
 const StyledItem = styled('li', {
   padding: '$3 $6',
   height: '32px',
-  outlineColor: '$primary500',
+  outlineColor: '$border.control.focus',
   outlineOffset: '-1px',
   cursor: 'default',
 
   '&:hover': {
-    backgroundColorOpacity: ['$secondary500', 0.06]
+    backgroundColor: '$bg.support.overlay.subtle'
   },
 
   '&:focus-visible': {
@@ -29,16 +29,16 @@ const StyledItem = styled('li', {
     highlight: {
       default: {},
       'current-selection': {
-        backgroundColorOpacity: ['$primary500', 0.15]
+        backgroundColor: '$bg.brand.overlay.emphasis'
       },
       'previous-selection': {
-        backgroundColorOpacity: ['$primary500', 0.06]
+        backgroundColor: '$bg.brand.overlay.subtle'
       }
     },
     focused: {
       true: {
-        outline: '1px solid $colors$primary500',
-        backgroundColorOpacity: ['$primary500', 0.1]
+        outline: '1px solid $colors$border.control.focus',
+        backgroundColor: '$bg.brand.overlay.default'
       }
     },
     disabled: {
@@ -170,7 +170,7 @@ export const CascaderListItem = ({
         <Text
           className={prefixClassName('cascader__list-item-text')}
           css={{
-            color: '$neutral900'
+            color: '$text.strong'
           }}
         >
           {option.label}
@@ -182,7 +182,7 @@ export const CascaderListItem = ({
             {(hasOptions || node?.shouldFetchOptions) && (
               <Box
                 css={{
-                  color: inSelection ? '$neutral800' : '$neutral300'
+                  color: inSelection ? '$icon.default' : '$icon.subtle'
                 }}
               >
                 <ChevronRightIcon
