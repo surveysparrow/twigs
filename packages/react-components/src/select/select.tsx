@@ -7,6 +7,7 @@ import React, {
   useMemo
 } from 'react';
 import ReactSelect, {
+  ActionMeta,
   GroupBase,
   components as ReactSelectComponents,
   SelectInstance
@@ -319,11 +320,18 @@ const DropdownIndicator = (props, dropdownIndicatorIcon) => {
   );
 };
 
+// styled() drops react-select's option type, so onChange would only take `unknown`
+type SelectOnChange = {
+  // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-explicit-any
+  onChange?: (newValue: any, actionMeta: ActionMeta<any>) => void;
+};
+
 export type SelectProps = SelectBaseProps &
-  ComponentProps<typeof StyledSelect> &
-  ComponentProps<typeof StyledAsyncSelect> &
-  ComponentProps<typeof StyledCreatableSelect> &
-  ComponentProps<typeof StyledCreatableAsyncSelect>;
+  SelectOnChange &
+  Omit<ComponentProps<typeof StyledSelect>, 'onChange'> &
+  Omit<ComponentProps<typeof StyledAsyncSelect>, 'onChange'> &
+  Omit<ComponentProps<typeof StyledCreatableSelect>, 'onChange'> &
+  Omit<ComponentProps<typeof StyledCreatableAsyncSelect>, 'onChange'>;
 
 export const Select = React.forwardRef<
   SelectInstance<unknown, boolean, GroupBase<unknown>>,

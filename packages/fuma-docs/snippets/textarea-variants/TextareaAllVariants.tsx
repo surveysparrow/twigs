@@ -14,7 +14,7 @@ export default function TextareaAllVariants() {
               placeholder="This is the default textarea variant..."
               variant="default"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
           </Box>
@@ -25,7 +25,7 @@ export default function TextareaAllVariants() {
               placeholder="This is the filled textarea variant..."
               variant="filled"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
           </Box>
@@ -40,7 +40,7 @@ export default function TextareaAllVariants() {
               placeholder="Small size textarea..."
               size="sm"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={2}
             />
           </Box>
@@ -51,7 +51,7 @@ export default function TextareaAllVariants() {
               placeholder="Medium size textarea..."
               size="md"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
           </Box>
@@ -62,7 +62,7 @@ export default function TextareaAllVariants() {
               placeholder="Large size textarea..."
               size="lg"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={4}
             />
           </Box>
@@ -73,7 +73,7 @@ export default function TextareaAllVariants() {
               placeholder="Extra large size textarea..."
               size="xl"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={4}
             />
           </Box>

@@ -111,7 +111,7 @@ const StyledAlert = styled(Box, {
 });
 
 export type AlertProps = {
-  children: React.ReactElement;
+  children: React.ReactNode;
   closable?: boolean;
   onClose?: React.MouseEventHandler<HTMLButtonElement>;
   status: 'info' | 'error' | 'success' | 'warning';

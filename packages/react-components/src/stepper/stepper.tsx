@@ -16,12 +16,12 @@ export type StepperProps = {
     Container?: React.ComponentType<{ children: React.ReactNode }>;
     Step?: React.ComponentType<{
       children: React.ReactNode;
-      active?: boolean;
-      completed?: boolean;
+      active: boolean;
+      completed: boolean;
       position: number;
     }>;
   };
-} & BoxProps;
+} & Omit<BoxProps, 'onChange'>;
 
 const StyledStepper = styled('div', {});
 

@@ -66,10 +66,10 @@ export default function Testimonials() {
               />
             </div>
             <div>
-              <Text size="md" weight="normal" css={{ color: "$neutral900" }}>
+              <Text size="md" weight="regular" css={{ color: "$neutral900" }}>
                 Balaji CM
               </Text>
-              <Text size="sm" weight="normal" css={{ color: "$neutral500" }}>
+              <Text size="sm" weight="regular" css={{ color: "$neutral500" }}>
                 CTO, SurveySparrow
               </Text>
             </div>
@@ -118,10 +118,10 @@ export default function Testimonials() {
               />
             </div>
             <div>
-              <Text size="md" weight="normal" css={{ color: "$neutral900" }}>
+              <Text size="md" weight="regular" css={{ color: "$neutral900" }}>
                 Nikhil Ponduri
               </Text>
-              <Text size="sm" weight="normal" css={{ color: "$neutral500" }}>
+              <Text size="sm" weight="regular" css={{ color: "$neutral500" }}>
                 Engineering Manager, ThriveSparrow
               </Text>
             </div>
@@ -170,10 +170,10 @@ export default function Testimonials() {
               />
             </div>
             <div>
-              <Text size="md" weight="normal" css={{ color: "$neutral900" }}>
+              <Text size="md" weight="regular" css={{ color: "$neutral900" }}>
                 Justin George
               </Text>
-              <Text size="sm" weight="normal" css={{ color: "$neutral500" }}>
+              <Text size="sm" weight="regular" css={{ color: "$neutral500" }}>
                 Business Unit Head, SparrowDesk
               </Text>
             </div>

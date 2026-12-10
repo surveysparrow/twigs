@@ -2,7 +2,7 @@ import { createContext } from 'react';
 
 type SplitButtonContextType = {
   size?: 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-  color?: 'primary' | 'secondary';
+  color?: 'primary' | 'secondary' | 'default' | 'light' | 'error';
   disabled?: boolean;
 };
 

@@ -62,7 +62,7 @@ const SidebarIconButton = memo(function SidebarIconButton({
   icon: IconComponent, 
   label 
 }: { 
-  icon: React.ReactNode; 
+  icon: React.ReactElement; 
   label: string;
 }) {
   return (

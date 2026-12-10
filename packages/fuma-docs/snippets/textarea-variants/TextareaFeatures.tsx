@@ -15,7 +15,7 @@ export default function TextareaFeatures() {
               placeholder="This textarea can be resized horizontally..."
               resize="horizontal"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
           </Box>
@@ -26,7 +26,7 @@ export default function TextareaFeatures() {
               placeholder="This textarea can be resized vertically..."
               resize="vertical"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
           </Box>
@@ -37,7 +37,7 @@ export default function TextareaFeatures() {
               placeholder="This textarea cannot be resized..."
               resize="none"
               value={description}
-              onChange={setDescription}
+              onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
           </Box>

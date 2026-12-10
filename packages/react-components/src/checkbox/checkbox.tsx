@@ -129,8 +129,8 @@ export type CheckboxBaseProps = {
 
 export type CheckboxProps = CheckboxBaseProps &
   Omit<ComponentProps<typeof StyledCheckbox>, OmitProps> &
-  ComponentProps<typeof StyledIndicator> &
-  React.HTMLAttributes<HTMLInputElement> & {
+  Omit<ComponentProps<typeof StyledIndicator>, OmitProps> &
+  Omit<React.HTMLAttributes<HTMLInputElement>, OmitProps> & {
     as?: React.ElementType;
   };
 

@@ -161,14 +161,12 @@ export interface InputBaseProps {
   leftElement?: ReactElement;
   errorBorder?: boolean;
   // eslint-disable-next-line no-unused-vars
-  onChange?: (
-    e: React.ChangeEvent<HTMLInputElement> | React.FormEvent<HTMLInputElement>
-  ) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export type InputProps = InputBaseProps &
-  ComponentProps<typeof StyledInput> &
-  React.HTMLAttributes<HTMLInputElement> & {
+  Omit<ComponentProps<typeof StyledInput>, 'onChange'> &
+  Omit<React.HTMLAttributes<HTMLInputElement>, 'onChange'> & {
     as?: React.ElementType;
   };
 
